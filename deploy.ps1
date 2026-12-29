@@ -22,5 +22,9 @@ git push origin main
 if ($LASTEXITCODE -ne 0) { throw "git push failed" }
 
 if (Get-Command gh -ErrorAction SilentlyContinue) {
-  gh run watch --exit-status
+  Start-Sleep -Seconds 3
+  $runId = gh run list --limit 1 --json databaseId --jq ".[0].databaseId"
+  if ($runId) {
+    gh run watch $runId --exit-status
+  }
 }

@@ -47,7 +47,7 @@ window.EML_CONFIG = {
       title: "Must-Read Books: Why Structures Fail",
       description: "To Engineer Is Human (Petroski), Why Buildings Fall Down, and Structures: Or Why Things Don't Fall Down.",
       cta: "View Book List on Amazon",
-      url: "", // Paste your Amazon Associates / OneLink URL
+      url: "https://link.amazon/B07phW9Oe", // Paste your Amazon Associates / OneLink URL
       featured: false,
     },
     {
@@ -56,7 +56,7 @@ window.EML_CONFIG = {
       title: "Working Stirling Engine & Gear Desk Models",
       description: "Tangible mechanical desk toys that demonstrate thermodynamics, flywheels, and gear ratios in real life.",
       cta: "See Desk Models",
-      url: "", // Paste your Amazon Associates link
+      url: "https://link.amazon/B0e6iAa6r", // Paste your Amazon Associates link
       featured: false,
     },
     {
