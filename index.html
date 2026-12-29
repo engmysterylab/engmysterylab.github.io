@@ -389,14 +389,15 @@
       } else {
         for (const item of activeOffers) {
           const row = document.createElement("div");
-          row.className = "offer-pill-card";
+          row.className = item.featured ? "offer-pill-card is-featured" : "offer-pill-card";
+          const btnStyle = item.featured ? "pill-btn pill-accent" : "pill-btn pill-dark";
           row.innerHTML =
             '<div class="offer-text">' +
               '<span class="offer-badge">' + item.badge + '</span>' +
               '<h3>' + item.title + '</h3>' +
               '<p>' + item.description + '</p>' +
             '</div>' +
-            '<a class="pill-btn pill-dark" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + ' ' + externalIconSvg() + '</a>';
+            '<a class="' + btnStyle + '" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + ' ' + externalIconSvg() + '</a>';
           ledger.appendChild(row);
         }
       }

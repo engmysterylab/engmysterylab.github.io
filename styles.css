@@ -681,11 +681,12 @@ input[type="range"] {
 
 .offers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .offer-pill-card {
+  grid-column: span 2;
   position: relative;
   background-color: var(--pill-surface);
   border-radius: 24px;
@@ -697,6 +698,12 @@ input[type="range"] {
   border: 1.5px solid rgba(43, 43, 40, 0.06);
   box-shadow: 0 12px 30px rgba(43, 43, 40, 0.07), 0 2px 6px rgba(43, 43, 40, 0.04);
   transition: transform 240ms var(--ease-spring), box-shadow 240ms ease, border-color 220ms ease, background-color 200ms ease;
+}
+
+.offer-pill-card.is-featured {
+  grid-column: span 3;
+  background: linear-gradient(160deg, #ffffff 0%, #f5f4ed 100%);
+  border-color: rgba(25, 159, 217, 0.22);
 }
 
 .offer-pill-card:hover {
@@ -1155,6 +1162,13 @@ input[type="range"] {
   }
   .topbar-inner {
     grid-template-columns: 1fr auto;
+  }
+  .offers-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .offer-pill-card,
+  .offer-pill-card.is-featured {
+    grid-column: auto;
   }
   .brand-wordmark {
     text-align: left;
