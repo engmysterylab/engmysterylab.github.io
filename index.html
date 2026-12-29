@@ -63,10 +63,10 @@
   <!-- Sticky Left Section Navigation Dots -->
   <nav class="section-rail" aria-label="Page sections">
     <button class="rail-dot is-active" type="button" data-target="sec-hero" data-label="Overview" aria-label="Jump to Overview"></button>
+    <button class="rail-dot" type="button" data-target="sec-resources" data-label="STEM Picks" aria-label="Jump to STEM Picks"></button>
     <button class="rail-dot" type="button" data-target="sec-method" data-label="Principles" aria-label="Jump to Principles"></button>
     <button class="rail-dot" type="button" data-target="sec-comet" data-label="Comet Window" aria-label="Jump to Comet Window Lab"></button>
     <button class="rail-dot" type="button" data-target="sec-wing" data-label="Wing Fuel" aria-label="Jump to Wing Fuel Lab"></button>
-    <button class="rail-dot" type="button" data-target="sec-resources" data-label="STEM Picks" aria-label="Jump to STEM Picks"></button>
     <button class="rail-dot" type="button" data-target="archive" data-label="Live Archive" aria-label="Jump to Live Archive"></button>
   </nav>
 
@@ -99,8 +99,12 @@
             Over 10 primary-source engineering forensics stories from @engmysterylab—turned into 30-second X-ray Shorts and hands-on physics experiments.
           </p>
           <div class="hero-actions">
+            <a class="pill-btn pill-accent" href="#sec-resources">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+              STEM gear &amp; picks
+            </a>
             <a class="pill-btn pill-light" href="#archive">
-              Explore live archive
+              Explore archive
             </a>
             <a class="pill-btn pill-dark" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -158,7 +162,21 @@
       </div>
     </section>
 
-    <!-- Band 2: Centered Manifesto + 3 Clean Borderless Principles -->
+    <!-- Band 2 (Top Spotlight): Affiliates & Vetted STEM Picks -->
+    <section id="sec-resources" class="banner-section" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 id="resources-heading">STEM resources, books, and tools</h2>
+            <p class="section-subnote">Vetted picks featured in our animations</p>
+          </div>
+          <a class="pill-btn pill-light" href="#archive">Jump to live videos</a>
+        </div>
+        <div id="offers-ledger" class="offers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Band 3: Centered Manifesto + 3 Clean Borderless Principles -->
     <section id="sec-method" class="manifesto-section reveal-on-scroll">
       <div class="container">
         <p class="manifesto-heading">
@@ -304,19 +322,6 @@
       </div>
     </section>
 
-    <!-- Band 5: Recessed Warm Stone Banner (STEM Resources & Gear) -->
-    <section id="sec-resources" class="banner-section reveal-on-scroll" aria-labelledby="resources-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <h2 id="resources-heading">STEM resources, books, and tools</h2>
-            <p class="section-subnote">Vetted picks connected directly to our animations</p>
-          </div>
-        </div>
-        <div id="offers-ledger" class="offers-grid"></div>
-      </div>
-    </section>
-
     <!-- Band 6: Live Auto-Synced Investigation Archive -->
     <section id="archive" class="archive-section" aria-labelledby="archive-heading">
       <div class="container">
@@ -332,7 +337,13 @@
             <button id="filter-all" class="filter-btn is-active" type="button">All live videos</button>
             <button id="filter-dossiers" class="filter-btn" type="button">Case dossiers</button>
           </div>
-          <input id="archive-search" class="archive-search" type="search" placeholder="Search bridges, planes, dams..." aria-label="Search episodes" />
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="archive-search" class="archive-search" type="search" placeholder="Search bridges, planes, dams..." aria-label="Search episodes" />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
         </div>
 
         <ol id="archive-list" class="archive-list"></ol>
@@ -411,6 +422,7 @@
       const btnAll = document.getElementById("filter-all");
       const btnDossiers = document.getElementById("filter-dossiers");
       const searchInput = document.getElementById("archive-search");
+      const searchClear = document.getElementById("search-clear");
 
       let currentRows = [];
       let activeFilter = "all";
@@ -481,6 +493,7 @@
             activeFilter = "all";
             searchQuery = "";
             searchInput.value = "";
+            searchClear.classList.remove("is-visible");
             btnAll.classList.add("is-active");
             btnDossiers.classList.remove("is-active");
             renderFilteredArchive();
@@ -567,8 +580,23 @@
         renderFilteredArchive();
       });
 
+      function updateFilterLabels() {
+        const dossierCount = currentRows.filter((r) => Boolean(r.caseUrl)).length;
+        btnAll.textContent = "All live videos (" + currentRows.length + ")";
+        btnDossiers.textContent = "Case dossiers (" + dossierCount + ")";
+      }
+
       searchInput.addEventListener("input", function () {
         searchQuery = searchInput.value;
+        searchClear.classList.toggle("is-visible", searchQuery.trim().length > 0);
+        renderFilteredArchive();
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchQuery = "";
+        searchInput.value = "";
+        searchClear.classList.remove("is-visible");
+        searchInput.focus();
         renderFilteredArchive();
       });
 
@@ -582,6 +610,7 @@
       }));
 
       currentRows = fallbackRows;
+      updateFilterLabels();
       if (statusEl) statusEl.textContent = "Syncing live videos from @engmysterylab";
       renderFilteredArchive();
 
@@ -642,6 +671,7 @@
 
         if (liveRows.length > 0) {
           currentRows = liveRows;
+          updateFilterLabels();
           if (statusEl) {
             statusEl.textContent = liveRows.length + " live public videos synced automatically from YouTube";
           }
