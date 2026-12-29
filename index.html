@@ -3,31 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b223d" />
+  <meta name="theme-color" content="#eae8e0" />
   <meta name="robots" content="index, follow" />
   <meta name='impact-site-verification' value='6e694fce-0457-4b13-847d-73930af90a31'>
   <title>Engineering Mystery Lab — Interactive Structural Forensics &amp; STEM Archive</title>
-  <meta name="description" content="Test interactive aircraft window &amp; wing-fuel physics demos, explore 10 primary-source engineering failure dossiers, and sync live videos from @engmysterylab." />
+  <meta name="description" content="Explore interactive aircraft window and wing-fuel simulations, 10 primary-source engineering dossiers, and vetted STEM resources from @engmysterylab." />
   <link rel="canonical" href="https://engmysterylab.github.io/" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Engineering Mystery Lab" />
-  <meta property="og:title" content="Engineering Mystery Lab — Structural Forensics &amp; Physics Demos" />
-  <meta property="og:description" content="Interactive engineering simulations, primary-source structural failure dossiers, and vetted STEM books &amp; tools." />
+  <meta property="og:title" content="Engineering Mystery Lab — Structural Forensics &amp; Physics Showcase" />
+  <meta property="og:description" content="Interactive structural simulations, primary-source engineering dossiers, and curated STEM kits synced live with YouTube." />
   <meta property="og:url" content="https://engmysterylab.github.io/" />
   <meta property="og:image" content="https://engmysterylab.github.io/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Engineering Mystery Lab — Interactive Structural Forensics" />
-  <meta name="twitter:description" content="Test interactive jet stress demos and read 10 primary-source engineering failure dossiers." />
+  <meta name="twitter:title" content="Engineering Mystery Lab — Structural Forensics &amp; Interactive Labs" />
+  <meta name="twitter:description" content="Interactive jet stress labs and 10 source-backed engineering dossiers." />
   <meta name="twitter:image" content="https://engmysterylab.github.io/og-cover.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 
   <script type="application/ld+json">
@@ -41,11 +41,11 @@
         "sameAs": [
           "https://www.youtube.com/@engmysterylab"
         ],
-        "description": "Educational structural forensics, interactive stress demos, and primary-source engineering breakdowns."
+        "description": "Educational engineering forensics channel, interactive physics simulators, and primary-source breakdown archive."
       },
       {
         "@type": "CollectionPage",
-        "name": "Engineering Mystery Lab Archive",
+        "name": "Engineering Mystery Lab Interactive Archive",
         "url": "https://engmysterylab.github.io/",
         "isPartOf": {
           "@type": "WebSite",
@@ -60,150 +60,298 @@
 <body>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="hero-band">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="brand-row">
-          <p class="brand-id">@engmysterylab</p>
-          <span class="channel-pill"><span class="live-dot" aria-hidden="true"></span>Live channel archive</span>
-        </div>
-        <h1>Why structures almost failed, and the fixes that saved them</h1>
-        <p class="hero-lead">
-          Animated X-ray Shorts and primary-source structural engineering breakdowns of bridges, skyscrapers, and aircraft.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-solid" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Watch on YouTube
-          </a>
-          <a class="btn-ghost" href="#archive">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-            Explore case archive
-          </a>
-        </div>
-        <p class="disclosure-line">
-          Affiliate disclosure: Some resource links below earn a small commission at no extra cost to you, supporting future 3D engineering animations.
-        </p>
+  <!-- Sticky Left Section Navigation Dots -->
+  <nav class="section-rail" aria-label="Page sections">
+    <button class="rail-dot is-active" type="button" data-target="sec-hero" data-label="Overview" aria-label="Jump to Overview"></button>
+    <button class="rail-dot" type="button" data-target="sec-method" data-label="Principles" aria-label="Jump to Principles"></button>
+    <button class="rail-dot" type="button" data-target="sec-comet" data-label="Comet Window" aria-label="Jump to Comet Window Lab"></button>
+    <button class="rail-dot" type="button" data-target="sec-wing" data-label="Wing Fuel" aria-label="Jump to Wing Fuel Lab"></button>
+    <button class="rail-dot" type="button" data-target="sec-resources" data-label="STEM Picks" aria-label="Jump to STEM Picks"></button>
+    <button class="rail-dot" type="button" data-target="archive" data-label="Live Archive" aria-label="Jump to Live Archive"></button>
+  </nav>
+
+  <!-- Minimal Editorial Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-tagline">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Real Physics. X-Ray Cutaways.</span>
       </div>
-
-      <section class="lab-instrument" aria-label="Interactive engineering physics laboratory">
-        <div class="lab-tabs" role="tablist" aria-label="Select physics simulation">
-          <button id="tab-comet" class="lab-tab is-active" type="button" role="tab" aria-selected="true">Ep 08 Window Stress</button>
-          <button id="tab-wing" class="lab-tab" type="button" role="tab" aria-selected="false">Ep 12 Wing Fuel</button>
-        </div>
-
-        <div id="panel-comet">
-          <div class="lab-header">
-            <h2>Cabin hoop stress around cutout</h2>
-            <span class="lab-tag">1954 Comet geometry</span>
-          </div>
-
-          <div class="lab-svg-wrap">
-            <svg id="demo-svg" viewBox="0 0 320 205" width="100%" role="img" aria-label="Fuselage hoop stress streamlines around window frame">
-              <path class="stream-flow" d="M 10 38 C 90 38, 115 14, 160 12 C 205 14, 230 38, 310 38" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
-              <path id="flow-top" class="stream-flow" d="M 10 68 C 90 68, 115 34, 160 30 C 205 34, 230 68, 310 68" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
-              <path id="flow-bot" class="stream-flow" d="M 10 136 C 90 136, 115 170, 160 174 C 205 170, 230 136, 310 136" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
-              <path class="stream-flow" d="M 10 166 C 90 166, 115 190, 160 192 C 205 190, 230 166, 310 166" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
-              <g id="hotspots">
-                <circle class="hotspot-pulse" cx="115" cy="58" r="19" fill="rgba(200, 75, 49, 0.78)" />
-                <circle class="hotspot-pulse" cx="205" cy="58" r="19" fill="rgba(200, 75, 49, 0.78)" />
-                <circle class="hotspot-pulse" cx="115" cy="146" r="19" fill="rgba(200, 75, 49, 0.78)" />
-                <circle class="hotspot-pulse" cx="205" cy="146" r="19" fill="rgba(200, 75, 49, 0.78)" />
-              </g>
-              <rect id="win-rect" x="115" y="58" width="90" height="88" rx="4" ry="4" fill="#1d4ed8" stroke="#f8fafc" stroke-width="4.5" />
-            </svg>
-          </div>
-
-          <div class="seg-group" role="group" aria-label="Window corner geometry">
-            <button id="btn-square" class="seg-btn is-active" type="button">90° square frame</button>
-            <button id="btn-oval" class="seg-btn" type="button">Rounded oval frame</button>
-          </div>
-
-          <label class="slider-label" for="alt-slider">
-            Cabin altitude load
-            <span id="alt-val">35,000 ft</span>
-          </label>
-          <input id="alt-slider" type="range" min="10000" max="40000" step="1000" value="35000" />
-        </div>
-
-        <div id="panel-wing" hidden>
-          <div class="lab-header">
-            <h2>Wing root bending relief</h2>
-            <span class="lab-tag">Wet-wing fuel ballast</span>
-          </div>
-
-          <div class="lab-svg-wrap">
-            <svg viewBox="0 0 320 205" width="100%" role="img" aria-label="Aircraft wing bending upward under lift vs balanced with fuel weight">
-              <rect x="20" y="52" width="66" height="110" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
-              <text x="53" y="112" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">BODY</text>
-              <circle id="wing-hotspot" class="hotspot-pulse" cx="88" cy="122" r="24" fill="rgba(200, 75, 49, 0.8)" />
-              <path id="wing-beam" d="M 86 108 Q 190 92 296 62 L 296 82 Q 190 118 86 134 Z" fill="#0f2947" stroke="#f8fafc" stroke-width="3.5" />
-              <path id="wing-fuel-fill" d="M 92 111 Q 180 98 255 82 L 255 98 Q 180 114 92 128 Z" fill="#f59e0b" opacity="0.92" />
-              <g id="wing-fuel-arrows" opacity="0.95">
-                <line x1="150" y1="34" x2="150" y2="78" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
-                <polygon points="150,86 144,74 156,74" fill="#f59e0b" />
-                <line x1="220" y1="28" x2="220" y2="72" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
-                <polygon points="220,80 214,68 226,68" fill="#f59e0b" />
-              </g>
-              <g>
-                <line class="stream-flow" x1="150" y1="184" x2="150" y2="138" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
-                <polygon points="150,130 144,142 156,142" fill="#38bdf8" />
-                <line class="stream-flow" x1="220" y1="180" x2="220" y2="128" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
-                <polygon points="220,120 214,132 226,132" fill="#38bdf8" />
-              </g>
-            </svg>
-          </div>
-
-          <div class="seg-group" role="group" aria-label="Wing tank fuel state">
-            <button id="btn-empty-wing" class="seg-btn" type="button">Empty wing tank</button>
-            <button id="btn-full-wing" class="seg-btn is-active" type="button">Full wing fuel</button>
-          </div>
-
-          <label class="slider-label" for="fuel-slider">
-            Wing tank fuel load
-            <span id="fuel-val">100%</span>
-          </label>
-          <input id="fuel-slider" type="range" min="0" max="100" step="10" value="100" />
-        </div>
-
-        <div class="stress-meter-track" aria-hidden="true">
-          <div id="stress-meter-fill" class="stress-meter-fill"></div>
-        </div>
-        <div id="stress-readout" class="stress-readout" aria-live="polite">
-          Corner stress: 3.0× spike (fatigue crack risk)
-        </div>
-      </section>
+      <a class="brand-wordmark" href="#sec-hero">EML LAB</a>
+      <div class="topbar-socials">
+        <a class="circle-icon-btn is-yt" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Open YouTube Channel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </a>
+        <a class="circle-icon-btn is-lab" href="#archive" aria-label="Jump to Live Archive">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="container main-body">
-    <section aria-labelledby="resources-heading">
-      <div class="section-head">
-        <h2 id="resources-heading">STEM resources, books, and tools</h2>
-        <p class="section-note">Vetted picks connected to our animations</p>
+  <main>
+    <!-- Band 1: Warm Travertine Hero + Floating Stress Instrument -->
+    <section id="sec-hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Why structures fail, and stay standing</h1>
+          <p class="hero-sub">
+            Over 10 primary-source engineering forensics stories from @engmysterylab—turned into 30-second X-ray Shorts and hands-on physics experiments.
+          </p>
+          <div class="hero-actions">
+            <a class="pill-btn pill-light" href="#archive">
+              Explore live archive
+            </a>
+            <a class="pill-btn pill-dark" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch on YouTube
+            </a>
+          </div>
+          <p class="hero-note">
+            Affiliate disclosure: Some picks below earn a commission at no extra cost to you, funding future 3D engineering breakdowns.
+          </p>
+        </div>
+
+        <div class="hero-float-stage">
+          <div class="specimen-card" role="region" aria-label="Ep 08 Comet window stress simulator">
+            <div class="sim-head">
+              <span class="sim-title">Cabin window cutout stress</span>
+              <span class="sim-chip">Ep 08 interactive</span>
+            </div>
+
+            <div class="sim-canvas">
+              <svg id="demo-svg" viewBox="0 0 320 200" width="100%" role="img" aria-label="Fuselage hoop stress streamlines around window frame">
+                <path class="stream-flow" d="M 10 36 C 90 36, 115 14, 160 12 C 205 14, 230 36, 310 36" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
+                <path id="flow-top" class="stream-flow" d="M 10 66 C 90 66, 115 34, 160 30 C 205 34, 230 66, 310 66" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
+                <path id="flow-bot" class="stream-flow" d="M 10 134 C 90 134, 115 166, 160 170 C 205 166, 230 134, 310 134" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
+                <path class="stream-flow" d="M 10 164 C 90 164, 115 186, 160 188 C 205 186, 230 164, 310 164" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
+                <g id="hotspots">
+                  <circle class="hotspot-pulse" cx="115" cy="56" r="19" fill="rgba(224, 93, 68, 0.8)" />
+                  <circle class="hotspot-pulse" cx="205" cy="56" r="19" fill="rgba(224, 93, 68, 0.8)" />
+                  <circle class="hotspot-pulse" cx="115" cy="144" r="19" fill="rgba(224, 93, 68, 0.8)" />
+                  <circle class="hotspot-pulse" cx="205" cy="144" r="19" fill="rgba(224, 93, 68, 0.8)" />
+                </g>
+                <rect id="win-rect" x="115" y="56" width="90" height="88" rx="4" ry="4" fill="#199fd9" stroke="#f7f7f2" stroke-width="4.5" />
+              </svg>
+            </div>
+
+            <div class="seg-group" role="group" aria-label="Window corner geometry">
+              <button id="btn-square" class="seg-btn is-active" type="button">90° square frame</button>
+              <button id="btn-oval" class="seg-btn" type="button">Rounded oval</button>
+            </div>
+
+            <label class="slider-label" for="alt-slider">
+              Cabin altitude load
+              <span id="alt-val">35,000 ft</span>
+            </label>
+            <input id="alt-slider" type="range" min="10000" max="40000" step="1000" value="35000" />
+
+            <div class="stress-meter-track" aria-hidden="true">
+              <div id="comet-meter-fill" class="stress-meter-fill"></div>
+            </div>
+            <div id="stress-readout" class="stress-readout" aria-live="polite">
+              Corner stress: 3.0× spike (fatigue crack risk)
+            </div>
+          </div>
+          <div class="float-shadow" aria-hidden="true"></div>
+        </div>
       </div>
-      <div id="offers-ledger" class="offers-layout"></div>
     </section>
 
-    <section id="archive" aria-labelledby="archive-heading">
-      <div class="section-head">
-        <h2 id="archive-heading">Investigation archive</h2>
-        <p id="archive-status" class="section-note">Syncing live videos from @engmysterylab</p>
-      </div>
-      <div class="archive-toolbar">
-        <div class="filter-group" role="group" aria-label="Filter archive">
-          <button id="filter-all" class="filter-btn is-active" type="button">All live videos</button>
-          <button id="filter-dossiers" class="filter-btn" type="button">Case dossiers</button>
+    <!-- Band 2: Centered Manifesto + 3 Clean Borderless Principles -->
+    <section id="sec-method" class="manifesto-section reveal-on-scroll">
+      <div class="container">
+        <p class="manifesto-heading">
+          Understanding structural physics shouldn't sit locked inside 300-page government accident reports.
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h3"/></svg>
+            </div>
+            <h3>Verified primary facts</h3>
+            <p>Every video cites original FAA, DOT, Bureau of Reclamation, or peer-reviewed geotechnical reports.</p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3>30-second X-ray clarity</h3>
+            <p>We strip outer steel, concrete, and fuselage skin away so you see hidden bending forces immediately.</p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17l6-6 4 4 6-8"/><path d="M16 7h4v4"/></svg>
+            </div>
+            <h3>Interactive physics</h3>
+            <p>Test geometry changes yourself right here before reading the full case dossier or watching on YouTube.</p>
+          </div>
         </div>
-        <input id="archive-search" class="archive-search" type="search" placeholder="Search bridges, planes, dams..." aria-label="Search episodes" />
       </div>
-      <ol id="archive-list" class="archive-list"></ol>
+    </section>
+
+    <!-- Band 3: Full-Bleed Sky Showcase (Ep 08 Comet Story) -->
+    <section id="sec-comet" class="showcase-band is-sky reveal-on-scroll">
+      <div class="container showcase-grid">
+        <div class="showcase-copy">
+          <h2>Comet Oval Window</h2>
+          <p class="showcase-italic">naturally rounded to survive flight</p>
+          <p>
+            When pressurized cabins inflate like an aluminum balloon at 35,000 feet, sharp 90-degree corners multiply hoop stress up to three times higher than surrounding skin—initiating fatigue cracks until engineers rounded every edge.
+          </p>
+          <div class="showcase-actions">
+            <a class="pill-btn pill-light" href="./cases/comet-oval-windows.html">Open Ep 08 dossier</a>
+            <a class="pill-btn pill-outline" href="#sec-hero">Test corner stress above</a>
+          </div>
+        </div>
+
+        <div class="showcase-visual">
+          <div class="specimen-card">
+            <div class="sim-head">
+              <span class="sim-title">Stress multiplier comparison</span>
+              <span class="sim-chip">RAE 1954 test</span>
+            </div>
+            <div class="sim-canvas">
+              <svg viewBox="0 0 320 175" width="100%" role="img" aria-label="Comparison between 3x square window corner stress and 1.2x smooth oval stress">
+                <rect x="36" y="42" width="90" height="90" rx="4" fill="#1e3a5f" stroke="#f7f7f2" stroke-width="4" />
+                <circle class="hotspot-pulse" cx="36" cy="42" r="14" fill="rgba(224,93,68,0.85)" />
+                <circle class="hotspot-pulse" cx="126" cy="42" r="14" fill="rgba(224,93,68,0.85)" />
+                <circle class="hotspot-pulse" cx="36" cy="132" r="14" fill="rgba(224,93,68,0.85)" />
+                <circle class="hotspot-pulse" cx="126" cy="132" r="14" fill="rgba(224,93,68,0.85)" />
+                <text x="81" y="92" text-anchor="middle" fill="#fca5a5" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700">~3.0×</text>
+
+                <rect x="194" y="42" width="90" height="90" rx="42" fill="#1e3a5f" stroke="#34d399" stroke-width="4" />
+                <text x="239" y="92" text-anchor="middle" fill="#6ee7b7" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700">~1.2×</text>
+
+                <text x="81" y="160" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">90° SQUARE</text>
+                <text x="239" y="160" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">ROUNDED OVAL</text>
+              </svg>
+            </div>
+            <div class="stress-readout is-safe">Result: Smooth contour eliminates corner crack initiation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Reversed Sage Showcase (Ep 12 Interactive Wing Fuel Simulator) -->
+    <section id="sec-wing" class="showcase-band is-sage is-reverse reveal-on-scroll">
+      <div class="container showcase-grid">
+        <div class="showcase-copy">
+          <h2>Wing Fuel Ballast</h2>
+          <p class="showcase-italic">balanced downward by its own fuel</p>
+          <p>
+            Packing heavy, flammable fuel inside razor-thin jet wings sounds risky—until you watch upward lift flex an empty wing skyward. Keeping ~6.8 lb/gal fuel loaded outboard slashes wing-root bending stress by up to 40%.
+          </p>
+          <div class="showcase-actions">
+            <a class="pill-btn pill-light" href="https://youtube.com/shorts/DaNnrsvpur8" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch Ep 12 Short
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-visual">
+          <div class="specimen-card" role="region" aria-label="Ep 12 wing fuel bending stress simulator">
+            <div class="sim-head">
+              <span class="sim-title">Wing root bending relief</span>
+              <span class="sim-chip">Ep 12 interactive</span>
+            </div>
+
+            <div class="sim-canvas">
+              <svg viewBox="0 0 320 198" width="100%" role="img" aria-label="Interactive aircraft wing flexing upward without fuel and leveling with full wing tanks">
+                <rect x="20" y="50" width="66" height="108" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+                <text x="53" y="108" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">BODY</text>
+                <circle id="wing-hotspot" class="hotspot-pulse" cx="88" cy="118" r="24" fill="rgba(224, 93, 68, 0.8)" />
+                <path id="wing-beam" d="M 86 108 Q 190 92 296 86 L 296 106 Q 190 118 86 134 Z" fill="#0f2947" stroke="#34d399" stroke-width="3.5" />
+                <path id="wing-fuel-fill" d="M 92 111 L 284 88 L 284 104 L 92 128 Z" fill="#f59e0b" opacity="0.92" />
+                <g id="wing-fuel-arrows" opacity="0.95">
+                  <line x1="150" y1="30" x2="150" y2="74" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                  <polygon points="150,82 144,70 156,70" fill="#f59e0b" />
+                  <line x1="220" y1="24" x2="220" y2="68" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                  <polygon points="220,76 214,64 226,64" fill="#f59e0b" />
+                </g>
+                <g>
+                  <line class="stream-flow" x1="150" y1="180" x2="150" y2="136" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
+                  <polygon points="150,128 144,140 156,140" fill="#38bdf8" />
+                  <line class="stream-flow" x1="220" y1="176" x2="220" y2="128" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
+                  <polygon points="220,120 214,132 226,132" fill="#38bdf8" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="seg-group" role="group" aria-label="Wing tank fuel load toggle">
+              <button id="btn-empty-wing" class="seg-btn" type="button">Empty wing tank</button>
+              <button id="btn-full-wing" class="seg-btn is-active" type="button">Full wing fuel</button>
+            </div>
+
+            <label class="slider-label" for="fuel-slider">
+              Wing tank fuel load
+              <span id="fuel-val">100%</span>
+            </label>
+            <input id="fuel-slider" type="range" min="0" max="100" step="10" value="100" />
+
+            <div class="stress-meter-track" aria-hidden="true">
+              <div id="wing-meter-fill" class="stress-meter-fill"></div>
+            </div>
+            <div id="wing-readout" class="stress-readout is-safe" aria-live="polite">
+              Wing root load: 60% (-40% bending relief)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Recessed Warm Stone Banner (STEM Resources & Gear) -->
+    <section id="sec-resources" class="banner-section reveal-on-scroll" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 id="resources-heading">STEM resources, books, and tools</h2>
+            <p class="section-subnote">Vetted picks connected directly to our animations</p>
+          </div>
+        </div>
+        <div id="offers-ledger" class="offers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Band 6: Live Auto-Synced Investigation Archive -->
+    <section id="archive" class="archive-section" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 id="archive-heading">Investigation archive</h2>
+            <p id="archive-status" class="section-subnote">Syncing live videos from @engmysterylab</p>
+          </div>
+        </div>
+
+        <div class="archive-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter episodes">
+            <button id="filter-all" class="filter-btn is-active" type="button">All live videos</button>
+            <button id="filter-dossiers" class="filter-btn" type="button">Case dossiers</button>
+          </div>
+          <input id="archive-search" class="archive-search" type="search" placeholder="Search bridges, planes, dams..." aria-label="Search episodes" />
+        </div>
+
+        <ol id="archive-list" class="archive-list"></ol>
+      </div>
     </section>
   </main>
 
-  <footer class="container site-footer">
-    <span>Engineering Mystery Lab (@engmysterylab)</span>
-    <span>Educational physics and structural forensics archive</span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Engineering Mystery Lab</div>
+      <p class="footer-sub">Source-backed structural forensics &amp; interactive physics (@engmysterylab)</p>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@engmysterylab" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="#sec-comet">Window Stress Lab</a>
+        <a href="#sec-wing">Wing Fuel Lab</a>
+        <a href="#archive">Live Archive</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
   </footer>
 
   <script src="./links.js"></script>
@@ -219,25 +367,25 @@
 
       if (activeOffers.length === 0) {
         ledger.innerHTML =
-          '<div class="offer-featured">' +
+          '<div class="offer-pill-card">' +
             '<div class="offer-text">' +
-              '<div class="offer-meta">New drops</div>' +
+              '<span class="offer-badge">New drops</span>' +
               '<h3>Printable X-ray blueprint posters and vetted STEM reading</h3>' +
               '<p>Resource links and downloadable structural poster packs are being added alongside upcoming episodes.</p>' +
             '</div>' +
-            '<a class="offer-link" href="' + (cfg.channelUrl || "https://www.youtube.com/@engmysterylab?sub_confirmation=1") + '" target="_blank" rel="noopener">Subscribe on YouTube ' + externalIconSvg() + '</a>' +
+            '<a class="pill-btn pill-dark" href="' + (cfg.channelUrl || "https://www.youtube.com/@engmysterylab?sub_confirmation=1") + '" target="_blank" rel="noopener">Subscribe on YouTube ' + externalIconSvg() + '</a>' +
           '</div>';
       } else {
         for (const item of activeOffers) {
           const row = document.createElement("div");
-          row.className = item.featured ? "offer-featured" : "offer-row";
+          row.className = "offer-pill-card";
           row.innerHTML =
             '<div class="offer-text">' +
-              '<div class="offer-meta">' + item.badge + '</div>' +
+              '<span class="offer-badge">' + item.badge + '</span>' +
               '<h3>' + item.title + '</h3>' +
               '<p>' + item.description + '</p>' +
             '</div>' +
-            '<a class="offer-link" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + ' ' + externalIconSvg() + '</a>';
+            '<a class="pill-btn pill-dark" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + ' ' + externalIconSvg() + '</a>';
           ledger.appendChild(row);
         }
       }
@@ -506,14 +654,8 @@
         renderFilteredArchive();
       });
 
-      // Interactive Hero Stress Laboratory (Ep 08 Window + Ep 12 Wing Fuel)
-      let activeLab = "comet";
+      // Simulation 1: Ep 08 Comet Window (Hero Specimen Card)
       let isOval = false;
-      const tabComet = document.getElementById("tab-comet");
-      const tabWing = document.getElementById("tab-wing");
-      const panelComet = document.getElementById("panel-comet");
-      const panelWing = document.getElementById("panel-wing");
-
       const btnSq = document.getElementById("btn-square");
       const btnOv = document.getElementById("btn-oval");
       const altSlider = document.getElementById("alt-slider");
@@ -522,18 +664,8 @@
       const hotspots = document.getElementById("hotspots");
       const fTop = document.getElementById("flow-top");
       const fBot = document.getElementById("flow-bot");
-
-      const btnEmptyWing = document.getElementById("btn-empty-wing");
-      const btnFullWing = document.getElementById("btn-full-wing");
-      const fuelSlider = document.getElementById("fuel-slider");
-      const fuelVal = document.getElementById("fuel-val");
-      const wingBeam = document.getElementById("wing-beam");
-      const wingFuelFill = document.getElementById("wing-fuel-fill");
-      const wingHotspot = document.getElementById("wing-hotspot");
-      const wingFuelArrows = document.getElementById("wing-fuel-arrows");
-
-      const meterFill = document.getElementById("stress-meter-fill");
-      const readout = document.getElementById("stress-readout");
+      const cometFill = document.getElementById("comet-meter-fill");
+      const cometReadout = document.getElementById("stress-readout");
 
       function updateCometDemo() {
         const alt = Number(altSlider.value);
@@ -544,13 +676,13 @@
           winRect.setAttribute("rx", "42");
           winRect.setAttribute("ry", "42");
           hotspots.style.opacity = "0";
-          fTop.setAttribute("stroke", "#10b981");
-          fBot.setAttribute("stroke", "#10b981");
+          fTop.setAttribute("stroke", "#34d399");
+          fBot.setAttribute("stroke", "#34d399");
           const mult = (1.1 + 0.1 * factor).toFixed(1);
-          meterFill.style.width = Math.round(28 + 8 * factor) + "%";
-          meterFill.style.backgroundColor = "#0f766e";
-          readout.className = "stress-readout is-safe";
-          readout.textContent = "Edge stress: ~" + mult + "× smooth distribution (safe)";
+          cometFill.style.width = Math.round(28 + 8 * factor) + "%";
+          cometFill.style.backgroundColor = "#2f9e66";
+          cometReadout.className = "stress-readout is-safe";
+          cometReadout.textContent = "Edge stress: ~" + mult + "× smooth distribution (safe)";
         } else {
           winRect.setAttribute("rx", "4");
           winRect.setAttribute("ry", "4");
@@ -558,12 +690,40 @@
           fTop.setAttribute("stroke", "#ef4444");
           fBot.setAttribute("stroke", "#ef4444");
           const mult = (1.6 + 1.4 * factor).toFixed(1);
-          meterFill.style.width = Math.min(100, Math.round(52 + 42 * factor)) + "%";
-          meterFill.style.backgroundColor = "#c84b31";
-          readout.className = "stress-readout";
-          readout.textContent = "Corner stress: ~" + mult + "× spike (fatigue crack risk)";
+          cometFill.style.width = Math.min(100, Math.round(52 + 42 * factor)) + "%";
+          cometFill.style.backgroundColor = "#e05d44";
+          cometReadout.className = "stress-readout";
+          cometReadout.textContent = "Corner stress: ~" + mult + "× spike (fatigue crack risk)";
         }
       }
+
+      btnSq.addEventListener("click", function () {
+        isOval = false;
+        btnSq.classList.add("is-active");
+        btnOv.classList.remove("is-active");
+        updateCometDemo();
+      });
+
+      btnOv.addEventListener("click", function () {
+        isOval = true;
+        btnOv.classList.add("is-active");
+        btnSq.classList.remove("is-active");
+        updateCometDemo();
+      });
+
+      altSlider.addEventListener("input", updateCometDemo);
+
+      // Simulation 2: Ep 12 Wing Fuel (Sage Showcase Card)
+      const btnEmptyWing = document.getElementById("btn-empty-wing");
+      const btnFullWing = document.getElementById("btn-full-wing");
+      const fuelSlider = document.getElementById("fuel-slider");
+      const fuelVal = document.getElementById("fuel-val");
+      const wingBeam = document.getElementById("wing-beam");
+      const wingFuelFill = document.getElementById("wing-fuel-fill");
+      const wingHotspot = document.getElementById("wing-hotspot");
+      const wingFuelArrows = document.getElementById("wing-fuel-arrows");
+      const wingFill = document.getElementById("wing-meter-fill");
+      const wingReadout = document.getElementById("wing-readout");
 
       function updateWingDemo() {
         const fuelPct = Number(fuelSlider.value);
@@ -571,17 +731,16 @@
         btnFullWing.classList.toggle("is-active", fuelPct >= 60);
         btnEmptyWing.classList.toggle("is-active", fuelPct < 60);
 
-        // Interpolate wing tip upward bend: empty (0%) bends sharply up (tipY=24), full (100%) sits balanced (tipY=90)
         const emptyRatio = 1 - fuelPct / 100;
-        const tipTopY = Math.round(90 - emptyRatio * 64);
-        const midTopY = Math.round(100 - emptyRatio * 34);
+        const tipTopY = Math.round(86 - emptyRatio * 60);
+        const midTopY = Math.round(96 - emptyRatio * 32);
         const tipBotY = tipTopY + 18;
         const midBotY = midTopY + 24;
         wingBeam.setAttribute(
           "d",
           "M 86 108 Q 190 " + midTopY + " 296 " + tipTopY + " L 296 " + tipBotY + " Q 190 " + midBotY + " 86 134 Z"
         );
-        wingBeam.setAttribute("stroke", fuelPct >= 60 ? "#10b981" : fuelPct >= 30 ? "#f59e0b" : "#ef4444");
+        wingBeam.setAttribute("stroke", fuelPct >= 60 ? "#34d399" : fuelPct >= 30 ? "#f59e0b" : "#e05d44");
 
         const fuelEnd = Math.round(92 + (fuelPct / 100) * 192);
         const fuelTipTop = Math.round(111 - (fuelPct / 100) * (111 - tipTopY) * 0.88);
@@ -595,61 +754,21 @@
         wingHotspot.setAttribute("opacity", String(Math.max(0.12, emptyRatio)));
 
         const rootStress = Math.round(100 - 40 * (fuelPct / 100));
-        meterFill.style.width = rootStress + "%";
+        wingFill.style.width = rootStress + "%";
         if (fuelPct >= 60) {
-          meterFill.style.backgroundColor = "#0f766e";
-          readout.className = "stress-readout is-safe";
-          readout.textContent = "Wing root load: " + rootStress + "% (-" + (100 - rootStress) + "% bending relief)";
+          wingFill.style.backgroundColor = "#2f9e66";
+          wingReadout.className = "stress-readout is-safe";
+          wingReadout.textContent = "Wing root load: " + rootStress + "% (-" + (100 - rootStress) + "% bending relief)";
         } else if (fuelPct >= 30) {
-          meterFill.style.backgroundColor = "#d97706";
-          readout.className = "stress-readout is-warn";
-          readout.textContent = "Wing root load: " + rootStress + "% (moderate upward flex)";
+          wingFill.style.backgroundColor = "#e59a28";
+          wingReadout.className = "stress-readout is-warn";
+          wingReadout.textContent = "Wing root load: " + rootStress + "% (moderate upward flex)";
         } else {
-          meterFill.style.backgroundColor = "#c84b31";
-          readout.className = "stress-readout";
-          readout.textContent = "Wing root load: " + rootStress + "% (high upward snap risk)";
+          wingFill.style.backgroundColor = "#e05d44";
+          wingReadout.className = "stress-readout";
+          wingReadout.textContent = "Wing root load: " + rootStress + "% (high upward snap risk)";
         }
       }
-
-      tabComet.addEventListener("click", function () {
-        activeLab = "comet";
-        tabComet.classList.add("is-active");
-        tabComet.setAttribute("aria-selected", "true");
-        tabWing.classList.remove("is-active");
-        tabWing.setAttribute("aria-selected", "false");
-        panelComet.hidden = false;
-        panelWing.hidden = true;
-        updateCometDemo();
-      });
-
-      tabWing.addEventListener("click", function () {
-        activeLab = "wing";
-        tabWing.classList.add("is-active");
-        tabWing.setAttribute("aria-selected", "true");
-        tabComet.classList.remove("is-active");
-        tabComet.setAttribute("aria-selected", "false");
-        panelWing.hidden = false;
-        panelComet.hidden = true;
-        updateWingDemo();
-      });
-
-      btnSq.addEventListener("click", function () {
-        isOval = false;
-        btnSq.classList.add("is-active");
-        btnOv.classList.remove("is-active");
-        if (activeLab === "comet") updateCometDemo();
-      });
-
-      btnOv.addEventListener("click", function () {
-        isOval = true;
-        btnOv.classList.add("is-active");
-        btnSq.classList.remove("is-active");
-        if (activeLab === "comet") updateCometDemo();
-      });
-
-      altSlider.addEventListener("input", function () {
-        if (activeLab === "comet") updateCometDemo();
-      });
 
       btnEmptyWing.addEventListener("click", function () {
         fuelSlider.value = "0";
@@ -663,7 +782,45 @@
 
       fuelSlider.addEventListener("input", updateWingDemo);
 
-      // Top scroll progress bar
+      // Left Rail Active Tracking + Smooth Scroll + Scroll Progress + Section Reveals
+      const railDots = [...document.querySelectorAll(".rail-dot")];
+      railDots.forEach((dot) => {
+        dot.addEventListener("click", function () {
+          const el = document.getElementById(dot.dataset.target);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      const trackedSections = railDots.map((d) => document.getElementById(d.dataset.target)).filter(Boolean);
+      if ("IntersectionObserver" in window) {
+        const navObs = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                railDots.forEach((d) => d.classList.toggle("is-active", d.dataset.target === entry.target.id));
+              }
+            }
+          },
+          { rootMargin: "-40% 0px -45% 0px" }
+        );
+        trackedSections.forEach((s) => navObs.observe(s));
+
+        const revealObs = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObs.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px" }
+        );
+        document.querySelectorAll(".reveal-on-scroll").forEach((el) => revealObs.observe(el));
+      } else {
+        document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-visible"));
+      }
+
       const scrollBar = document.getElementById("scroll-progress");
       window.addEventListener("scroll", function () {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -672,6 +829,7 @@
       }, { passive: true });
 
       updateCometDemo();
+      updateWingDemo();
     })();
   </script>
 </body>

@@ -115,7 +115,7 @@ TPL = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b223d" />
+  <meta name="theme-color" content="#eae8e0" />
   <meta name="robots" content="index, follow" />
   <title>{title_esc} — Engineering Mystery Lab</title>
   <meta name="description" content="{desc_esc}" />
@@ -133,7 +133,7 @@ TPL = """<!DOCTYPE html>
   <meta name="twitter:image" content="https://engmysterylab.github.io/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">{schema_json}</script>
 </head>
@@ -155,11 +155,11 @@ TPL = """<!DOCTYPE html>
         <strong>Primary sources:</strong> {sources}
       </div>
       <div class="dossier-actions">
-        <a class="offer-link" href="{yt_url}" target="_blank" rel="noopener">
+        <a class="pill-btn pill-dark" href="{yt_url}" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           Watch the animated Short
         </a>
-        <a class="btn-action btn-dossier" href="../index.html#archive">Interactive lab &amp; archive</a>
+        <a class="pill-btn pill-outline" href="../index.html#archive">Interactive lab &amp; archive</a>
       </div>
     </article>
     <nav class="case-pager" aria-label="Case dossier navigation">
