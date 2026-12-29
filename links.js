@@ -2,6 +2,7 @@
 // Leave `url: ""` on any offer you haven't activated yet; cards without a live URL stay safely hidden or show "Coming Soon".
 window.EML_CONFIG = {
   channelHandle: "@engmysterylab",
+  channelId: "UCK4A-QWYFhi9vtnDtGHoDmA",
   channelUrl: "https://www.youtube.com/@engmysterylab?sub_confirmation=1",
   contactEmail: "", // Optional: add your public creator inquiry email
   offers: [

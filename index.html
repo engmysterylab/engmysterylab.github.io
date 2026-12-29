@@ -81,7 +81,7 @@
     <section id="archive" aria-labelledby="archive-heading">
       <div class="section-head">
         <h2 id="archive-heading">Investigation archive</h2>
-        <p class="section-note">10 primary-source engineering dossiers</p>
+        <p id="archive-status" class="section-note">Syncing live videos from @engmysterylab</p>
       </div>
       <ol id="archive-list" class="archive-list"></ol>
     </section>
@@ -124,33 +124,206 @@
         }
       }
 
-      const cases = [
-        { ep: "Ep 01", slug: "golden-gate-whistle", stat: "22–27 mph", title: "Why the Golden Gate Bridge started singing", desc: "12,000 thin sidewalk slats shed alternating vortices until rubber-lined clips muted the hum." },
-        { ep: "Ep 02", slug: "akashi-kaikyo-earthquake", stat: "+1.0 m span", title: "The earthquake that stretched a bridge by 1 meter", desc: "Seabed fault shift separated standing towers mid-build, forcing a custom 1,991 m deck." },
-        { ep: "Ep 03", slug: "kansai-sinking-airport", stat: "13 m sunk", title: "The airport sinking into Osaka Bay", desc: "Marine clay compression requires 900 hydraulic-jack columns to keep Terminal 1 level." },
-        { ep: "Ep 04", slug: "hoover-dam-cooling", stat: "582 mi pipes", title: "Why Hoover Dam holds 582 miles of steel pipes", desc: "Solid concrete curing heat would have taken ~125 years to cool without chilled river water." },
-        { ep: "Ep 05", slug: "london-fryscraper", stat: "90°C beam", title: "How a curved London tower melted a parked car", desc: "A concave south glass facade focused afternoon sun until horizontal louvres scattered the rays." },
-        { ep: "Ep 06", slug: "pisa-under-excavation", stat: "45 cm back", title: "Why engineers dug under Pisa's high side", desc: "Removing 70 tons of soft clay beneath the north foundation safely eased the 5.5° tilt." },
-        { ep: "Ep 07", slug: "citicorp-quartering-wind", stat: "45° wind", title: "The midnight welding fix inside Citicorp Center", desc: "Bolted chevron braces on mid-wall stilts were reinforced overnight ahead of Hurricane Ella." },
-        { ep: "Ep 08", slug: "comet-oval-windows", stat: "3× stress", title: "Why airplane windows aren't square", desc: "1954 Comet fatigue tests proved sharp 90° corners triple hoop stress at cruise altitude." },
-        { ep: "Ep 09", slug: "tacoma-narrows-flutter", stat: "42 mph wind", title: "Why textbooks simplified Tacoma Narrows wrong", desc: "Solid 8-foot girders triggered self-exciting aeroelastic flutter rather than forced resonance." },
-        { ep: "Ep 10", slug: "falkirk-wheel-archimedes", stat: "1.5 kWh/spin", title: "How 8 kettles of power lift 1,200 tons of boats", desc: "Archimedes water displacement balances both gondolas equally inside the rotating wheel." }
+      const DOSSIERS = [
+        { videoId: "jBwU372-uxw", publicFallback: true, ep: "Ep 01", slug: "golden-gate-whistle", stat: "22–27 mph", title: "Why the Golden Gate Bridge started singing", desc: "12,000 thin sidewalk slats shed alternating vortices until rubber-lined clips muted the hum." },
+        { videoId: "7vGgzYeSyAs", publicFallback: true, ep: "Ep 02", slug: "akashi-kaikyo-earthquake", stat: "+1.0 m span", title: "The earthquake that stretched a bridge by 1 meter", desc: "Seabed fault shift separated standing towers mid-build, forcing a custom 1,991 m deck." },
+        { videoId: "v8DT_Hz7btA", publicFallback: true, ep: "Ep 03", slug: "kansai-sinking-airport", stat: "13 m sunk", title: "The airport sinking into Osaka Bay", desc: "Marine clay compression requires 900 hydraulic-jack columns to keep Terminal 1 level." },
+        { videoId: "MubOlEDfJGA", publicFallback: true, ep: "Ep 04", slug: "hoover-dam-cooling", stat: "582 mi pipes", title: "Why Hoover Dam holds 582 miles of steel pipes", desc: "Solid concrete curing heat would have taken ~125 years to cool without chilled river water." },
+        { videoId: "N3Q4_FzCZv8", publicFallback: false, ep: "Ep 05", slug: "london-fryscraper", stat: "90°C beam", title: "How a curved London tower melted a parked car", desc: "A concave south glass facade focused afternoon sun until horizontal louvres scattered the rays." },
+        { videoId: "0f4gksmA5sI", publicFallback: false, ep: "Ep 06", slug: "pisa-under-excavation", stat: "45 cm back", title: "Why engineers dug under Pisa's high side", desc: "Removing 70 tons of soft clay beneath the north foundation safely eased the 5.5° tilt." },
+        { videoId: "oIVYtzKzqCA", publicFallback: false, ep: "Ep 07", slug: "citicorp-quartering-wind", stat: "45° wind", title: "The midnight welding fix inside Citicorp Center", desc: "Bolted chevron braces on mid-wall stilts were reinforced overnight ahead of Hurricane Ella." },
+        { videoId: "oGPfNmlIpAU", publicFallback: false, ep: "Ep 08", slug: "comet-oval-windows", stat: "3× stress", title: "Why airplane windows aren't square", desc: "1954 Comet fatigue tests proved sharp 90° corners triple hoop stress at cruise altitude." },
+        { videoId: "MSZiRtTxbrU", publicFallback: false, ep: "Ep 09", slug: "tacoma-narrows-flutter", stat: "42 mph wind", title: "Why textbooks simplified Tacoma Narrows wrong", desc: "Solid 8-foot girders triggered self-exciting aeroelastic flutter rather than forced resonance." },
+        { videoId: "EVzmKIpiZlA", publicFallback: true, ep: "Ep 10", slug: "falkirk-wheel-archimedes", stat: "1.5 kWh/spin", title: "How 8 kettles of power lift 1,200 tons of boats", desc: "Archimedes water displacement balances both gondolas equally inside the rotating wheel." },
+        { videoId: "DaNnrsvpur8", publicFallback: false, ep: "Ep 12", slug: "", stat: "-40% stress", title: "Why Jet Fuel Sits in Wings", desc: "Keeping ~6.8 lb/gal fuel inside integral wing tanks opposes upward lift and slashes wing-root bending stress." }
       ];
 
+      const dossierById = new Map(DOSSIERS.map((d) => [d.videoId, d]));
       const list = document.getElementById("archive-list");
-      for (const c of cases) {
-        const li = document.createElement("li");
-        li.className = "archive-item";
-        li.innerHTML =
-          '<span class="ep-num">' + c.ep + '</span>' +
-          '<div>' +
-            '<h3 class="archive-title"><a href="./cases/' + c.slug + '.html">' + c.title + '</a></h3>' +
-            '<p class="archive-summary">' + c.desc + '</p>' +
-          '</div>' +
-          '<span class="archive-metric">' + c.stat + '</span>' +
-          '<div class="archive-action"><a href="./cases/' + c.slug + '.html">Open dossier</a></div>';
-        list.appendChild(li);
+      const statusEl = document.getElementById("archive-status");
+
+      function safeHttpsUrl(raw, fallback) {
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === "https:" ? parsed.href : fallback;
+        } catch (_err) {
+          return fallback;
+        }
       }
+
+      function extractCleanSummary(rawHtml) {
+        if (!rawHtml) return "";
+        const doc = new DOMParser().parseFromString(String(rawHtml), "text/html");
+        doc.querySelectorAll("iframe, script, style").forEach((n) => n.remove());
+        let plain = (doc.body && doc.body.textContent ? doc.body.textContent : "")
+          .replace(/https?:\/\/\S+/gi, "")
+          .replace(/#[A-Za-z0-9_]+/g, "")
+          .replace(/Sources?:[\s\S]*/i, "")
+          .replace(/Primary sources?:[\s\S]*/i, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (plain.length > 155) {
+          plain = plain.slice(0, 152).replace(/\s+\S*$/, "") + "...";
+        }
+        return plain;
+      }
+
+      function extractVideoId(item) {
+        const guidMatch = String(item.guid || "").match(/yt:video:([A-Za-z0-9_-]{11})/);
+        if (guidMatch) return guidMatch[1];
+        const linkMatch = String(item.link || "").match(/(?:shorts\/|v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return linkMatch ? linkMatch[1] : "";
+      }
+
+      function formatPubDate(pubDate) {
+        const d = new Date(String(pubDate || "").replace(" ", "T") + "Z");
+        if (Number.isNaN(d.getTime())) return "YouTube";
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function renderArchiveRows(rows, noteText) {
+        list.replaceChildren();
+        if (statusEl && noteText) statusEl.textContent = noteText;
+
+        for (const row of rows) {
+          const li = document.createElement("li");
+          li.className = "archive-item";
+
+          const badge = document.createElement("span");
+          badge.className = "ep-num";
+          badge.textContent = row.ep || "Video";
+
+          const mainCol = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.className = "archive-title";
+          const titleLink = document.createElement("a");
+          titleLink.href = row.caseUrl || row.ytUrl;
+          if (!row.caseUrl) {
+            titleLink.target = "_blank";
+            titleLink.rel = "noopener";
+          }
+          titleLink.textContent = row.title;
+          h3.appendChild(titleLink);
+
+          const p = document.createElement("p");
+          p.className = "archive-summary";
+          p.textContent = row.desc || "Animated engineering breakdown on YouTube.";
+          mainCol.append(h3, p);
+
+          const metric = document.createElement("span");
+          metric.className = "archive-metric";
+          metric.textContent = row.stat || "Live";
+
+          const actions = document.createElement("div");
+          actions.className = "archive-action";
+
+          if (row.caseUrl) {
+            const dossierLink = document.createElement("a");
+            dossierLink.href = row.caseUrl;
+            dossierLink.textContent = "Open dossier";
+            actions.appendChild(dossierLink);
+
+            if (row.ytUrl) {
+              const watchLink = document.createElement("a");
+              watchLink.className = "archive-watch";
+              watchLink.href = row.ytUrl;
+              watchLink.target = "_blank";
+              watchLink.rel = "noopener";
+              watchLink.textContent = "Watch video";
+              actions.appendChild(watchLink);
+            }
+          } else {
+            const watchLink = document.createElement("a");
+            watchLink.href = row.ytUrl;
+            watchLink.target = "_blank";
+            watchLink.rel = "noopener";
+            watchLink.textContent = "Watch on YouTube";
+            actions.appendChild(watchLink);
+          }
+
+          li.append(badge, mainCol, metric, actions);
+          list.appendChild(li);
+        }
+      }
+
+      const fallbackRows = DOSSIERS.filter((d) => d.publicFallback).map((d) => ({
+        ep: d.ep,
+        stat: d.stat,
+        title: d.title,
+        desc: d.desc,
+        caseUrl: d.slug ? "./cases/" + d.slug + ".html" : "",
+        ytUrl: "https://www.youtube.com/shorts/" + d.videoId,
+      }));
+
+      // Render known public episodes immediately while syncing live YouTube feed
+      renderArchiveRows(fallbackRows, "Syncing live videos from @engmysterylab");
+
+      async function syncLiveYouTubeArchive() {
+        const channelId = cfg.channelId || "UCK4A-QWYFhi9vtnDtGHoDmA";
+        const rssUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + encodeURIComponent(channelId);
+        const endpoint = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+        const cacheKey = "eml_yt_feed_v1_" + channelId;
+
+        let items = null;
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+          if (cached && Date.now() - cached.savedAt < 600000 && Array.isArray(cached.items)) {
+            items = cached.items;
+          }
+        } catch (_err) {
+          items = null;
+        }
+
+        if (!items) {
+          const res = await fetch(endpoint, { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error("Feed HTTP " + res.status);
+          const payload = await res.json();
+          if (payload.status !== "ok" || !Array.isArray(payload.items)) {
+            throw new Error("Feed payload error");
+          }
+          items = payload.items;
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), items: items }));
+          } catch (_err) {
+            /* ignore storage quota */
+          }
+        }
+
+        const liveRows = items.map((item) => {
+          const vid = extractVideoId(item);
+          const known = dossierById.get(vid);
+          const ytUrl = safeHttpsUrl(item.link, vid ? "https://www.youtube.com/watch?v=" + vid : cfg.channelUrl);
+          if (known) {
+            return {
+              ep: known.ep,
+              stat: known.stat,
+              title: item.title || known.title,
+              desc: known.desc,
+              caseUrl: known.slug ? "./cases/" + known.slug + ".html" : "",
+              ytUrl: ytUrl,
+            };
+          }
+          return {
+            ep: "Video",
+            stat: formatPubDate(item.pubDate),
+            title: String(item.title || "New Engineering Video"),
+            desc: extractCleanSummary(item.description || item.content),
+            caseUrl: "",
+            ytUrl: ytUrl,
+          };
+        });
+
+        if (liveRows.length > 0) {
+          renderArchiveRows(
+            liveRows,
+            liveRows.length + " live public videos synced automatically from YouTube"
+          );
+        }
+      }
+
+      syncLiveYouTubeArchive().catch(function () {
+        renderArchiveRows(fallbackRows, fallbackRows.length + " public episodes listed");
+      });
 
       let isOval = false;
       const btnSq = document.getElementById("btn-square");

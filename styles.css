@@ -417,6 +417,10 @@ input[type='range'] {
 }
 
 .archive-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
   text-align: right;
 }
 
@@ -429,8 +433,15 @@ input[type='range'] {
   padding-bottom: 2px;
 }
 
+.archive-action a.archive-watch {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  border-bottom-color: transparent;
+}
+
 .archive-action a:hover {
   border-bottom-color: var(--blueprint-deep);
+  color: var(--blueprint-deep);
 }
 
 /* Case Detail Page */
@@ -511,6 +522,7 @@ input[type='range'] {
     gap: 6px;
   }
   .archive-action {
+    align-items: flex-start;
     text-align: left;
     margin-top: 4px;
   }
