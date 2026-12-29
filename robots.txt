@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engmysterylab.github.io/sitemap.xml

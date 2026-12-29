@@ -3,65 +3,172 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b223d" />
+  <meta name="robots" content="index, follow" />
   <meta name='impact-site-verification' value='6e694fce-0457-4b13-847d-73930af90a31'>
-  <title>Engineering Mystery Lab — Structural Forensics &amp; STEM Archive</title>
-  <meta name="description" content="Explore interactive engineering X-ray stress demos, 10 source-backed structural failure dossiers, and vetted STEM kits and books." />
+  <title>Engineering Mystery Lab — Interactive Structural Forensics &amp; STEM Archive</title>
+  <meta name="description" content="Test interactive aircraft window &amp; wing-fuel physics demos, explore 10 primary-source engineering failure dossiers, and sync live videos from @engmysterylab." />
+  <link rel="canonical" href="https://engmysterylab.github.io/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Engineering Mystery Lab" />
+  <meta property="og:title" content="Engineering Mystery Lab — Structural Forensics &amp; Physics Demos" />
+  <meta property="og:description" content="Interactive engineering simulations, primary-source structural failure dossiers, and vetted STEM books &amp; tools." />
+  <meta property="og:url" content="https://engmysterylab.github.io/" />
+  <meta property="og:image" content="https://engmysterylab.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Mystery Lab — Interactive Structural Forensics" />
+  <meta name="twitter:description" content="Test interactive jet stress demos and read 10 primary-source engineering failure dossiers." />
+  <meta name="twitter:image" content="https://engmysterylab.github.io/og-cover.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Engineering Mystery Lab",
+        "url": "https://engmysterylab.github.io/",
+        "sameAs": [
+          "https://www.youtube.com/@engmysterylab"
+        ],
+        "description": "Educational structural forensics, interactive stress demos, and primary-source engineering breakdowns."
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "Engineering Mystery Lab Archive",
+        "url": "https://engmysterylab.github.io/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Engineering Mystery Lab",
+          "url": "https://engmysterylab.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
   <header class="hero-band">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="brand-id">@engmysterylab</p>
+        <div class="brand-row">
+          <p class="brand-id">@engmysterylab</p>
+          <span class="channel-pill"><span class="live-dot" aria-hidden="true"></span>Live channel archive</span>
+        </div>
         <h1>Why structures almost failed, and the fixes that saved them</h1>
         <p class="hero-lead">
-          Animated X-ray Shorts and deep-dive engineering breakdowns of bridges, skyscrapers, and aircraft—backed by primary failure reports.
+          Animated X-ray Shorts and primary-source structural engineering breakdowns of bridges, skyscrapers, and aircraft.
         </p>
         <div class="hero-actions">
-          <a class="btn-solid" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="btn-ghost" href="#archive">Read case studies</a>
+          <a class="btn-solid" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch on YouTube
+          </a>
+          <a class="btn-ghost" href="#archive">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Explore case archive
+          </a>
         </div>
         <p class="disclosure-line">
-          Affiliate disclosure: Some links below earn a small commission at no extra cost to you, supporting future 3D engineering animations.
+          Affiliate disclosure: Some resource links below earn a small commission at no extra cost to you, supporting future 3D engineering animations.
         </p>
       </div>
 
-      <section class="lab-instrument" aria-label="Interactive aircraft window stress test">
-        <div class="lab-header">
-          <h2>Interactive stress test: Ep 08</h2>
-          <span class="lab-tag">1954 Comet window geometry</span>
+      <section class="lab-instrument" aria-label="Interactive engineering physics laboratory">
+        <div class="lab-tabs" role="tablist" aria-label="Select physics simulation">
+          <button id="tab-comet" class="lab-tab is-active" type="button" role="tab" aria-selected="true">Ep 08 Window Stress</button>
+          <button id="tab-wing" class="lab-tab" type="button" role="tab" aria-selected="false">Ep 12 Wing Fuel</button>
         </div>
 
-        <div class="lab-svg-wrap">
-          <svg id="demo-svg" viewBox="0 0 320 210" width="100%" role="img" aria-label="Fuselage hoop stress streamlines around window frame">
-            <path d="M 10 42 C 90 42, 115 16, 160 14 C 205 16, 230 42, 310 42" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" />
-            <path id="flow-top" d="M 10 72 C 90 72, 115 36, 160 32 C 205 36, 230 72, 310 72" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="7 5" />
-            <path id="flow-bot" d="M 10 138 C 90 138, 115 174, 160 178 C 205 174, 230 138, 310 138" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="7 5" />
-            <path d="M 10 168 C 90 168, 115 194, 160 196 C 205 194, 230 168, 310 168" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" />
-            <g id="hotspots">
-              <circle cx="115" cy="60" r="19" fill="rgba(200, 75, 49, 0.72)" />
-              <circle cx="205" cy="60" r="19" fill="rgba(200, 75, 49, 0.72)" />
-              <circle cx="115" cy="150" r="19" fill="rgba(200, 75, 49, 0.72)" />
-              <circle cx="205" cy="150" r="19" fill="rgba(200, 75, 49, 0.72)" />
-            </g>
-            <rect id="win-rect" x="115" y="60" width="90" height="90" rx="4" ry="4" fill="#1d4ed8" stroke="#f8fafc" stroke-width="4.5" />
-          </svg>
+        <div id="panel-comet">
+          <div class="lab-header">
+            <h2>Cabin hoop stress around cutout</h2>
+            <span class="lab-tag">1954 Comet geometry</span>
+          </div>
+
+          <div class="lab-svg-wrap">
+            <svg id="demo-svg" viewBox="0 0 320 205" width="100%" role="img" aria-label="Fuselage hoop stress streamlines around window frame">
+              <path class="stream-flow" d="M 10 38 C 90 38, 115 14, 160 12 C 205 14, 230 38, 310 38" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
+              <path id="flow-top" class="stream-flow" d="M 10 68 C 90 68, 115 34, 160 30 C 205 34, 230 68, 310 68" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
+              <path id="flow-bot" class="stream-flow" d="M 10 136 C 90 136, 115 170, 160 174 C 205 170, 230 136, 310 136" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="14 10" />
+              <path class="stream-flow" d="M 10 166 C 90 166, 115 190, 160 192 C 205 190, 230 166, 310 166" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="14 10" />
+              <g id="hotspots">
+                <circle class="hotspot-pulse" cx="115" cy="58" r="19" fill="rgba(200, 75, 49, 0.78)" />
+                <circle class="hotspot-pulse" cx="205" cy="58" r="19" fill="rgba(200, 75, 49, 0.78)" />
+                <circle class="hotspot-pulse" cx="115" cy="146" r="19" fill="rgba(200, 75, 49, 0.78)" />
+                <circle class="hotspot-pulse" cx="205" cy="146" r="19" fill="rgba(200, 75, 49, 0.78)" />
+              </g>
+              <rect id="win-rect" x="115" y="58" width="90" height="88" rx="4" ry="4" fill="#1d4ed8" stroke="#f8fafc" stroke-width="4.5" />
+            </svg>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Window corner geometry">
+            <button id="btn-square" class="seg-btn is-active" type="button">90° square frame</button>
+            <button id="btn-oval" class="seg-btn" type="button">Rounded oval frame</button>
+          </div>
+
+          <label class="slider-label" for="alt-slider">
+            Cabin altitude load
+            <span id="alt-val">35,000 ft</span>
+          </label>
+          <input id="alt-slider" type="range" min="10000" max="40000" step="1000" value="35000" />
         </div>
 
-        <div class="seg-group" role="group" aria-label="Window corner geometry">
-          <button id="btn-square" class="seg-btn is-active" type="button">90° square frame</button>
-          <button id="btn-oval" class="seg-btn" type="button">Rounded oval frame</button>
+        <div id="panel-wing" hidden>
+          <div class="lab-header">
+            <h2>Wing root bending relief</h2>
+            <span class="lab-tag">Wet-wing fuel ballast</span>
+          </div>
+
+          <div class="lab-svg-wrap">
+            <svg viewBox="0 0 320 205" width="100%" role="img" aria-label="Aircraft wing bending upward under lift vs balanced with fuel weight">
+              <rect x="20" y="52" width="66" height="110" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+              <text x="53" y="112" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">BODY</text>
+              <circle id="wing-hotspot" class="hotspot-pulse" cx="88" cy="122" r="24" fill="rgba(200, 75, 49, 0.8)" />
+              <path id="wing-beam" d="M 86 108 Q 190 92 296 62 L 296 82 Q 190 118 86 134 Z" fill="#0f2947" stroke="#f8fafc" stroke-width="3.5" />
+              <path id="wing-fuel-fill" d="M 92 111 Q 180 98 255 82 L 255 98 Q 180 114 92 128 Z" fill="#f59e0b" opacity="0.92" />
+              <g id="wing-fuel-arrows" opacity="0.95">
+                <line x1="150" y1="34" x2="150" y2="78" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <polygon points="150,86 144,74 156,74" fill="#f59e0b" />
+                <line x1="220" y1="28" x2="220" y2="72" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <polygon points="220,80 214,68 226,68" fill="#f59e0b" />
+              </g>
+              <g>
+                <line class="stream-flow" x1="150" y1="184" x2="150" y2="138" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
+                <polygon points="150,130 144,142 156,142" fill="#38bdf8" />
+                <line class="stream-flow" x1="220" y1="180" x2="220" y2="128" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" />
+                <polygon points="220,120 214,132 226,132" fill="#38bdf8" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Wing tank fuel state">
+            <button id="btn-empty-wing" class="seg-btn" type="button">Empty wing tank</button>
+            <button id="btn-full-wing" class="seg-btn is-active" type="button">Full wing fuel</button>
+          </div>
+
+          <label class="slider-label" for="fuel-slider">
+            Wing tank fuel load
+            <span id="fuel-val">100%</span>
+          </label>
+          <input id="fuel-slider" type="range" min="0" max="100" step="10" value="100" />
         </div>
 
-        <label class="slider-label" for="alt-slider">
-          Cabin altitude load
-          <span id="alt-val">35,000 ft</span>
-        </label>
-        <input id="alt-slider" type="range" min="10000" max="40000" step="1000" value="35000" />
-
+        <div class="stress-meter-track" aria-hidden="true">
+          <div id="stress-meter-fill" class="stress-meter-fill"></div>
+        </div>
         <div id="stress-readout" class="stress-readout" aria-live="polite">
           Corner stress: 3.0× spike (fatigue crack risk)
         </div>
@@ -83,6 +190,13 @@
         <h2 id="archive-heading">Investigation archive</h2>
         <p id="archive-status" class="section-note">Syncing live videos from @engmysterylab</p>
       </div>
+      <div class="archive-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter archive">
+          <button id="filter-all" class="filter-btn is-active" type="button">All live videos</button>
+          <button id="filter-dossiers" class="filter-btn" type="button">Case dossiers</button>
+        </div>
+        <input id="archive-search" class="archive-search" type="search" placeholder="Search bridges, planes, dams..." aria-label="Search episodes" />
+      </div>
       <ol id="archive-list" class="archive-list"></ol>
     </section>
   </main>
@@ -99,6 +213,10 @@
       const ledger = document.getElementById("offers-ledger");
       const activeOffers = (cfg.offers || []).filter((item) => item.url && item.url.trim().length > 0);
 
+      function externalIconSvg() {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
+      }
+
       if (activeOffers.length === 0) {
         ledger.innerHTML =
           '<div class="offer-featured">' +
@@ -107,7 +225,7 @@
               '<h3>Printable X-ray blueprint posters and vetted STEM reading</h3>' +
               '<p>Resource links and downloadable structural poster packs are being added alongside upcoming episodes.</p>' +
             '</div>' +
-            '<a class="offer-link" href="' + (cfg.channelUrl || "https://www.youtube.com/@engmysterylab?sub_confirmation=1") + '" target="_blank" rel="noopener">Subscribe on YouTube</a>' +
+            '<a class="offer-link" href="' + (cfg.channelUrl || "https://www.youtube.com/@engmysterylab?sub_confirmation=1") + '" target="_blank" rel="noopener">Subscribe on YouTube ' + externalIconSvg() + '</a>' +
           '</div>';
       } else {
         for (const item of activeOffers) {
@@ -119,11 +237,12 @@
               '<h3>' + item.title + '</h3>' +
               '<p>' + item.description + '</p>' +
             '</div>' +
-            '<a class="offer-link" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + '</a>';
+            '<a class="offer-link" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + ' ' + externalIconSvg() + '</a>';
           ledger.appendChild(row);
         }
       }
 
+      // Live YouTube Archive Sync + Dossier Registry
       const DOSSIERS = [
         { videoId: "jBwU372-uxw", publicFallback: true, ep: "Ep 01", slug: "golden-gate-whistle", stat: "22–27 mph", title: "Why the Golden Gate Bridge started singing", desc: "12,000 thin sidewalk slats shed alternating vortices until rubber-lined clips muted the hum." },
         { videoId: "7vGgzYeSyAs", publicFallback: true, ep: "Ep 02", slug: "akashi-kaikyo-earthquake", stat: "+1.0 m span", title: "The earthquake that stretched a bridge by 1 meter", desc: "Seabed fault shift separated standing towers mid-build, forcing a custom 1,991 m deck." },
@@ -141,6 +260,13 @@
       const dossierById = new Map(DOSSIERS.map((d) => [d.videoId, d]));
       const list = document.getElementById("archive-list");
       const statusEl = document.getElementById("archive-status");
+      const btnAll = document.getElementById("filter-all");
+      const btnDossiers = document.getElementById("filter-dossiers");
+      const searchInput = document.getElementById("archive-search");
+
+      let currentRows = [];
+      let activeFilter = "all";
+      let searchQuery = "";
 
       function safeHttpsUrl(raw, fallback) {
         try {
@@ -181,11 +307,42 @@
         return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
       }
 
-      function renderArchiveRows(rows, noteText) {
-        list.replaceChildren();
-        if (statusEl && noteText) statusEl.textContent = noteText;
+      function renderFilteredArchive() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = currentRows.filter((row) => {
+          if (activeFilter === "dossiers" && !row.caseUrl) return false;
+          if (!q) return true;
+          return (
+            row.title.toLowerCase().includes(q) ||
+            (row.desc || "").toLowerCase().includes(q) ||
+            (row.ep || "").toLowerCase().includes(q)
+          );
+        });
 
-        for (const row of rows) {
+        list.replaceChildren();
+        if (filtered.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "archive-empty";
+          const msg = document.createElement("p");
+          msg.textContent = "No matching live videos found. Clear your filter or search to show all available episodes.";
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "filter-btn is-active";
+          resetBtn.textContent = "Show all live videos";
+          resetBtn.addEventListener("click", function () {
+            activeFilter = "all";
+            searchQuery = "";
+            searchInput.value = "";
+            btnAll.classList.add("is-active");
+            btnDossiers.classList.remove("is-active");
+            renderFilteredArchive();
+          });
+          empty.append(msg, resetBtn);
+          list.appendChild(empty);
+          return;
+        }
+
+        for (const row of filtered) {
           const li = document.createElement("li");
           li.className = "archive-item";
 
@@ -219,25 +376,27 @@
 
           if (row.caseUrl) {
             const dossierLink = document.createElement("a");
+            dossierLink.className = "btn-action btn-dossier";
             dossierLink.href = row.caseUrl;
-            dossierLink.textContent = "Open dossier";
+            dossierLink.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Open dossier</span>';
             actions.appendChild(dossierLink);
 
             if (row.ytUrl) {
               const watchLink = document.createElement("a");
-              watchLink.className = "archive-watch";
+              watchLink.className = "btn-action btn-watch";
               watchLink.href = row.ytUrl;
               watchLink.target = "_blank";
               watchLink.rel = "noopener";
-              watchLink.textContent = "Watch video";
+              watchLink.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch video</span>';
               actions.appendChild(watchLink);
             }
           } else {
             const watchLink = document.createElement("a");
+            watchLink.className = "btn-action btn-watch";
             watchLink.href = row.ytUrl;
             watchLink.target = "_blank";
             watchLink.rel = "noopener";
-            watchLink.textContent = "Watch on YouTube";
+            watchLink.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch on YouTube</span>';
             actions.appendChild(watchLink);
           }
 
@@ -245,6 +404,25 @@
           list.appendChild(li);
         }
       }
+
+      btnAll.addEventListener("click", function () {
+        activeFilter = "all";
+        btnAll.classList.add("is-active");
+        btnDossiers.classList.remove("is-active");
+        renderFilteredArchive();
+      });
+
+      btnDossiers.addEventListener("click", function () {
+        activeFilter = "dossiers";
+        btnDossiers.classList.add("is-active");
+        btnAll.classList.remove("is-active");
+        renderFilteredArchive();
+      });
+
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        renderFilteredArchive();
+      });
 
       const fallbackRows = DOSSIERS.filter((d) => d.publicFallback).map((d) => ({
         ep: d.ep,
@@ -255,8 +433,9 @@
         ytUrl: "https://www.youtube.com/shorts/" + d.videoId,
       }));
 
-      // Render known public episodes immediately while syncing live YouTube feed
-      renderArchiveRows(fallbackRows, "Syncing live videos from @engmysterylab");
+      currentRows = fallbackRows;
+      if (statusEl) statusEl.textContent = "Syncing live videos from @engmysterylab";
+      renderFilteredArchive();
 
       async function syncLiveYouTubeArchive() {
         const channelId = cfg.channelId || "UCK4A-QWYFhi9vtnDtGHoDmA";
@@ -285,7 +464,7 @@
           try {
             sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), items: items }));
           } catch (_err) {
-            /* ignore storage quota */
+            /* ignore */
           }
         }
 
@@ -306,7 +485,7 @@
           return {
             ep: "Video",
             stat: formatPubDate(item.pubDate),
-            title: String(item.title || "New Engineering Video"),
+            title: String(item.title || "Engineering Video"),
             desc: extractCleanSummary(item.description || item.content),
             caseUrl: "",
             ytUrl: ytUrl,
@@ -314,32 +493,53 @@
         });
 
         if (liveRows.length > 0) {
-          renderArchiveRows(
-            liveRows,
-            liveRows.length + " live public videos synced automatically from YouTube"
-          );
+          currentRows = liveRows;
+          if (statusEl) {
+            statusEl.textContent = liveRows.length + " live public videos synced automatically from YouTube";
+          }
+          renderFilteredArchive();
         }
       }
 
       syncLiveYouTubeArchive().catch(function () {
-        renderArchiveRows(fallbackRows, fallbackRows.length + " public episodes listed");
+        if (statusEl) statusEl.textContent = fallbackRows.length + " public episodes listed";
+        renderFilteredArchive();
       });
 
+      // Interactive Hero Stress Laboratory (Ep 08 Window + Ep 12 Wing Fuel)
+      let activeLab = "comet";
       let isOval = false;
+      const tabComet = document.getElementById("tab-comet");
+      const tabWing = document.getElementById("tab-wing");
+      const panelComet = document.getElementById("panel-comet");
+      const panelWing = document.getElementById("panel-wing");
+
       const btnSq = document.getElementById("btn-square");
       const btnOv = document.getElementById("btn-oval");
       const altSlider = document.getElementById("alt-slider");
       const altVal = document.getElementById("alt-val");
-      const readout = document.getElementById("stress-readout");
       const winRect = document.getElementById("win-rect");
       const hotspots = document.getElementById("hotspots");
       const fTop = document.getElementById("flow-top");
       const fBot = document.getElementById("flow-bot");
 
-      function updateDemo() {
+      const btnEmptyWing = document.getElementById("btn-empty-wing");
+      const btnFullWing = document.getElementById("btn-full-wing");
+      const fuelSlider = document.getElementById("fuel-slider");
+      const fuelVal = document.getElementById("fuel-val");
+      const wingBeam = document.getElementById("wing-beam");
+      const wingFuelFill = document.getElementById("wing-fuel-fill");
+      const wingHotspot = document.getElementById("wing-hotspot");
+      const wingFuelArrows = document.getElementById("wing-fuel-arrows");
+
+      const meterFill = document.getElementById("stress-meter-fill");
+      const readout = document.getElementById("stress-readout");
+
+      function updateCometDemo() {
         const alt = Number(altSlider.value);
         altVal.textContent = alt.toLocaleString() + " ft";
         const factor = alt / 35000;
+
         if (isOval) {
           winRect.setAttribute("rx", "42");
           winRect.setAttribute("ry", "42");
@@ -347,34 +547,131 @@
           fTop.setAttribute("stroke", "#10b981");
           fBot.setAttribute("stroke", "#10b981");
           const mult = (1.1 + 0.1 * factor).toFixed(1);
-          readout.classList.add("is-safe");
+          meterFill.style.width = Math.round(28 + 8 * factor) + "%";
+          meterFill.style.backgroundColor = "#0f766e";
+          readout.className = "stress-readout is-safe";
           readout.textContent = "Edge stress: ~" + mult + "× smooth distribution (safe)";
         } else {
           winRect.setAttribute("rx", "4");
           winRect.setAttribute("ry", "4");
           hotspots.style.opacity = String(Math.min(1, 0.3 + 0.7 * factor));
-          fTop.setAttribute("stroke", "#c84b31");
-          fBot.setAttribute("stroke", "#c84b31");
+          fTop.setAttribute("stroke", "#ef4444");
+          fBot.setAttribute("stroke", "#ef4444");
           const mult = (1.6 + 1.4 * factor).toFixed(1);
-          readout.classList.remove("is-safe");
+          meterFill.style.width = Math.min(100, Math.round(52 + 42 * factor)) + "%";
+          meterFill.style.backgroundColor = "#c84b31";
+          readout.className = "stress-readout";
           readout.textContent = "Corner stress: ~" + mult + "× spike (fatigue crack risk)";
         }
       }
+
+      function updateWingDemo() {
+        const fuelPct = Number(fuelSlider.value);
+        fuelVal.textContent = fuelPct + "%";
+        btnFullWing.classList.toggle("is-active", fuelPct >= 60);
+        btnEmptyWing.classList.toggle("is-active", fuelPct < 60);
+
+        // Interpolate wing tip upward bend: empty (0%) bends sharply up (tipY=24), full (100%) sits balanced (tipY=90)
+        const emptyRatio = 1 - fuelPct / 100;
+        const tipTopY = Math.round(90 - emptyRatio * 64);
+        const midTopY = Math.round(100 - emptyRatio * 34);
+        const tipBotY = tipTopY + 18;
+        const midBotY = midTopY + 24;
+        wingBeam.setAttribute(
+          "d",
+          "M 86 108 Q 190 " + midTopY + " 296 " + tipTopY + " L 296 " + tipBotY + " Q 190 " + midBotY + " 86 134 Z"
+        );
+        wingBeam.setAttribute("stroke", fuelPct >= 60 ? "#10b981" : fuelPct >= 30 ? "#f59e0b" : "#ef4444");
+
+        const fuelEnd = Math.round(92 + (fuelPct / 100) * 192);
+        const fuelTipTop = Math.round(111 - (fuelPct / 100) * (111 - tipTopY) * 0.88);
+        const fuelTipBot = Math.round(128 - (fuelPct / 100) * (128 - tipBotY) * 0.86);
+        wingFuelFill.setAttribute("opacity", fuelPct === 0 ? "0" : "0.92");
+        wingFuelFill.setAttribute(
+          "d",
+          "M 92 111 L " + fuelEnd + " " + fuelTipTop + " L " + fuelEnd + " " + fuelTipBot + " L 92 128 Z"
+        );
+        wingFuelArrows.setAttribute("opacity", String(0.15 + 0.85 * (fuelPct / 100)));
+        wingHotspot.setAttribute("opacity", String(Math.max(0.12, emptyRatio)));
+
+        const rootStress = Math.round(100 - 40 * (fuelPct / 100));
+        meterFill.style.width = rootStress + "%";
+        if (fuelPct >= 60) {
+          meterFill.style.backgroundColor = "#0f766e";
+          readout.className = "stress-readout is-safe";
+          readout.textContent = "Wing root load: " + rootStress + "% (-" + (100 - rootStress) + "% bending relief)";
+        } else if (fuelPct >= 30) {
+          meterFill.style.backgroundColor = "#d97706";
+          readout.className = "stress-readout is-warn";
+          readout.textContent = "Wing root load: " + rootStress + "% (moderate upward flex)";
+        } else {
+          meterFill.style.backgroundColor = "#c84b31";
+          readout.className = "stress-readout";
+          readout.textContent = "Wing root load: " + rootStress + "% (high upward snap risk)";
+        }
+      }
+
+      tabComet.addEventListener("click", function () {
+        activeLab = "comet";
+        tabComet.classList.add("is-active");
+        tabComet.setAttribute("aria-selected", "true");
+        tabWing.classList.remove("is-active");
+        tabWing.setAttribute("aria-selected", "false");
+        panelComet.hidden = false;
+        panelWing.hidden = true;
+        updateCometDemo();
+      });
+
+      tabWing.addEventListener("click", function () {
+        activeLab = "wing";
+        tabWing.classList.add("is-active");
+        tabWing.setAttribute("aria-selected", "true");
+        tabComet.classList.remove("is-active");
+        tabComet.setAttribute("aria-selected", "false");
+        panelWing.hidden = false;
+        panelComet.hidden = true;
+        updateWingDemo();
+      });
 
       btnSq.addEventListener("click", function () {
         isOval = false;
         btnSq.classList.add("is-active");
         btnOv.classList.remove("is-active");
-        updateDemo();
+        if (activeLab === "comet") updateCometDemo();
       });
+
       btnOv.addEventListener("click", function () {
         isOval = true;
         btnOv.classList.add("is-active");
         btnSq.classList.remove("is-active");
-        updateDemo();
+        if (activeLab === "comet") updateCometDemo();
       });
-      altSlider.addEventListener("input", updateDemo);
-      updateDemo();
+
+      altSlider.addEventListener("input", function () {
+        if (activeLab === "comet") updateCometDemo();
+      });
+
+      btnEmptyWing.addEventListener("click", function () {
+        fuelSlider.value = "0";
+        updateWingDemo();
+      });
+
+      btnFullWing.addEventListener("click", function () {
+        fuelSlider.value = "100";
+        updateWingDemo();
+      });
+
+      fuelSlider.addEventListener("input", updateWingDemo);
+
+      // Top scroll progress bar
+      const scrollBar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", function () {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        scrollBar.style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+
+      updateCometDemo();
     })();
   </script>
 </body>

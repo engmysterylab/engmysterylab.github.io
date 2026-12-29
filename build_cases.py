@@ -1,13 +1,17 @@
-import os
+"""Generate the 10 SEO-enriched Engineering Mystery Lab dossier pages + sitemap.xml."""
+from pathlib import Path
+from html import escape
+import json
 
-OUT_DIR = r"D:\YoutubeShorts\bio-site\cases"
-os.makedirs(OUT_DIR, exist_ok=True)
+CASES_DIR = Path(__file__).resolve().parent / "cases"
+SITE_ROOT = Path(__file__).resolve().parent
+BASE_URL = "https://engmysterylab.github.io"
 
 CASES = [
     (
         "golden-gate-whistle",
         "Episode 01 — Aerodynamics",
-        "Why the Golden Gate Bridge Started Singing in 2020",
+        "Why the Golden Gate Bridge Started Singing",
         "In June 2020, engineers replaced the Golden Gate Bridge's west sidewalk railing with ~12,000 thinner vertical slats designed to reduce wind drag in 100 mph gusts.",
         "Instead of staying quiet, steady winds starting around 22–27 mph shed alternating Karman vortices off every uniform slat edge, turning the span into a giant acoustic reed vibrating between 280 and 1,100 Hz—audible over 3 miles across San Francisco.",
         "Following RWDI wind-tunnel testing, the Golden Gate District approved installing U-shaped aluminum clips lined with elastomer rubber dampers on all ~12,000 slats (~$450,000 fabrication estimate), disrupting vortex shedding and cutting modeled noise by roughly 75%.",
@@ -111,19 +115,37 @@ TPL = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} — Engineering Mystery Lab</title>
-  <meta name="description" content="{p1}" />
+  <meta name="theme-color" content="#0b223d" />
+  <meta name="robots" content="index, follow" />
+  <title>{title_esc} — Engineering Mystery Lab</title>
+  <meta name="description" content="{desc_esc}" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Engineering Mystery Lab" />
+  <meta property="og:title" content="{title_esc}" />
+  <meta property="og:description" content="{desc_esc}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="https://engmysterylab.github.io/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title_esc}" />
+  <meta name="twitter:description" content="{desc_esc}" />
+  <meta name="twitter:image" content="https://engmysterylab.github.io/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{schema_json}</script>
 </head>
 <body>
   <main class="container case-page">
-    <a class="back-link" href="../index.html">Back to Engineering Mystery Lab</a>
+    <a class="back-link" href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Engineering Mystery Lab
+    </a>
     <article class="dossier">
       <div class="dossier-meta">{tag}</div>
-      <h1>{title}</h1>
+      <h1>{title_esc}</h1>
       <p>{p1}</p>
       <h2>What went wrong</h2>
       <p>{p2}</p>
@@ -132,8 +154,18 @@ TPL = """<!DOCTYPE html>
       <div class="dossier-sources">
         <strong>Primary sources:</strong> {sources}
       </div>
-      <a class="offer-link" href="{yt_url}" target="_blank" rel="noopener">Watch the animated Short</a>
+      <div class="dossier-actions">
+        <a class="offer-link" href="{yt_url}" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch the animated Short
+        </a>
+        <a class="btn-action btn-dossier" href="../index.html#archive">Interactive lab &amp; archive</a>
+      </div>
     </article>
+    <nav class="case-pager" aria-label="Case dossier navigation">
+      {prev_link}
+      {next_link}
+    </nav>
   </main>
   <footer class="container">
     <div class="site-footer" style="max-width: 74ch;">
@@ -145,9 +177,61 @@ TPL = """<!DOCTYPE html>
 </html>
 """
 
-for slug, tag, title, p1, p2, p3, sources, yt_url in CASES:
-    html = TPL.format(slug=slug, tag=tag, title=title, p1=p1, p2=p2, p3=p3, sources=sources, yt_url=yt_url)
-    with open(os.path.join(OUT_DIR, f"{slug}.html"), "w", encoding="utf-8") as f:
-        f.write(html)
 
-print(f"Generated {len(CASES)} case study HTML pages in {OUT_DIR}")
+def main() -> None:
+    CASES_DIR.mkdir(parents=True, exist_ok=True)
+    sitemap_urls = [f"{BASE_URL}/"]
+
+    for idx, (slug, tag, title, p1, p2, p3, sources, yt_url) in enumerate(CASES):
+        canonical = f"{BASE_URL}/cases/{slug}.html"
+        sitemap_urls.append(canonical)
+        schema = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "TechArticle",
+                    "headline": title,
+                    "description": p1,
+                    "url": canonical,
+                    "author": {"@type": "Organization", "name": "Engineering Mystery Lab"},
+                    "publisher": {"@type": "Organization", "name": "Engineering Mystery Lab"},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
+                        {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
+                    ],
+                },
+            ],
+        }
+        prev_item = CASES[(idx - 1) % len(CASES)]
+        next_item = CASES[(idx + 1) % len(CASES)]
+        prev_link = f'<a class="btn-action btn-dossier" href="./{prev_item[0]}.html">Previous: {escape(prev_item[1])}</a>'
+        next_link = f'<a class="btn-action btn-dossier" href="./{next_item[0]}.html">Next: {escape(next_item[1])}</a>'
+
+        html_out = TPL.format(
+            tag=escape(tag),
+            title_esc=escape(title),
+            desc_esc=escape(p1[:158]),
+            canonical=canonical,
+            schema_json=json.dumps(schema),
+            p1=escape(p1),
+            p2=escape(p2),
+            p3=escape(p3),
+            sources=escape(sources),
+            yt_url=yt_url,
+            prev_link=prev_link,
+            next_link=next_link,
+        )
+        (CASES_DIR / f"{slug}.html").write_text(html_out, encoding="utf-8")
+
+    urlset = "\n".join(f"  <url><loc>{u}</loc></url>" for u in sitemap_urls)
+    sitemap_xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urlset}\n</urlset>\n'
+    (SITE_ROOT / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+    print(f"Generated {len(CASES)} SEO case pages + sitemap.xml in {SITE_ROOT}")
+
+
+if __name__ == "__main__":
+    main()
