@@ -8,11 +8,20 @@ window.EML_CONFIG = {
   offers: [
     {
       id: "gumroad-posters",
-      badge: "Instant / Digital",
-      title: "Engineering X-Ray Blueprint Pack",
-      description: "High-res printable 4K structural cutaway posters & phone wallpapers from our episodes.",
-      cta: "Get the Digital Pack",
-      url: "", // Paste your Gumroad or Lemon Squeezy URL here
+      badge: "Instant Digital / $9",
+      title: "Engineering X-Ray Blueprint Pack Vol. 1",
+      description: "6 printable 2400×3600 cyanotype posters, 10 vertical 4K wallpapers & 12-page Field Dossiers PDF.",
+      cta: "Get Vol. 1 Pack",
+      url: "https://bytecraft355.gumroad.com/l/blueprint-pack-vol1",
+      featured: true,
+    },
+    {
+      id: "gumroad-sampler",
+      badge: "Free / Pay What You Want",
+      title: "Free Blueprint Poster & Wallpaper Sampler",
+      description: "Try 1 printable Comet Window blueprint poster (2400×3600) plus 4 text-free 4K phone wallpapers.",
+      cta: "Download Free Sampler",
+      url: "https://bytecraft355.gumroad.com/l/free-sampler",
       featured: true,
     },
     {
@@ -48,7 +57,7 @@ window.EML_CONFIG = {
       title: "Must-Read Books: Why Structures Fail",
       description: "To Engineer Is Human (Petroski), Why Buildings Fall Down, and Structures: Or Why Things Don't Fall Down.",
       cta: "View Book List on Amazon",
-      url: "https://link.amazon/B07phW9Oe", // Paste your Amazon Associates / OneLink URL
+      url: "https://link.amazon/B06tOJdDG", // Paste your Amazon Associates / OneLink URL
       featured: false,
     },
     {
