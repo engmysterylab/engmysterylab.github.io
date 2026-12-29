@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engineering Mystery Lab — Structural Forensics &amp; STEM Archive</title>
+  <meta name="description" content="Explore interactive engineering X-ray stress demos, 10 source-backed structural failure dossiers, and vetted STEM kits and books." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero-band">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="brand-id">@engmysterylab</p>
+        <h1>Why structures almost failed, and the fixes that saved them</h1>
+        <p class="hero-lead">
+          Animated X-ray Shorts and deep-dive engineering breakdowns of bridges, skyscrapers, and aircraft—backed by primary failure reports.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-solid" href="https://www.youtube.com/@engmysterylab?sub_confirmation=1" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="btn-ghost" href="#archive">Read case studies</a>
+        </div>
+        <p class="disclosure-line">
+          Affiliate disclosure: Some links below earn a small commission at no extra cost to you, supporting future 3D engineering animations.
+        </p>
+      </div>
+
+      <section class="lab-instrument" aria-label="Interactive aircraft window stress test">
+        <div class="lab-header">
+          <h2>Interactive stress test: Ep 08</h2>
+          <span class="lab-tag">1954 Comet window geometry</span>
+        </div>
+
+        <div class="lab-svg-wrap">
+          <svg id="demo-svg" viewBox="0 0 320 210" width="100%" role="img" aria-label="Fuselage hoop stress streamlines around window frame">
+            <path d="M 10 42 C 90 42, 115 16, 160 14 C 205 16, 230 42, 310 42" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" />
+            <path id="flow-top" d="M 10 72 C 90 72, 115 36, 160 32 C 205 36, 230 72, 310 72" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="7 5" />
+            <path id="flow-bot" d="M 10 138 C 90 138, 115 174, 160 178 C 205 174, 230 138, 310 138" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="7 5" />
+            <path d="M 10 168 C 90 168, 115 194, 160 196 C 205 194, 230 168, 310 168" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" />
+            <g id="hotspots">
+              <circle cx="115" cy="60" r="19" fill="rgba(200, 75, 49, 0.72)" />
+              <circle cx="205" cy="60" r="19" fill="rgba(200, 75, 49, 0.72)" />
+              <circle cx="115" cy="150" r="19" fill="rgba(200, 75, 49, 0.72)" />
+              <circle cx="205" cy="150" r="19" fill="rgba(200, 75, 49, 0.72)" />
+            </g>
+            <rect id="win-rect" x="115" y="60" width="90" height="90" rx="4" ry="4" fill="#1d4ed8" stroke="#f8fafc" stroke-width="4.5" />
+          </svg>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Window corner geometry">
+          <button id="btn-square" class="seg-btn is-active" type="button">90° square frame</button>
+          <button id="btn-oval" class="seg-btn" type="button">Rounded oval frame</button>
+        </div>
+
+        <label class="slider-label" for="alt-slider">
+          Cabin altitude load
+          <span id="alt-val">35,000 ft</span>
+        </label>
+        <input id="alt-slider" type="range" min="10000" max="40000" step="1000" value="35000" />
+
+        <div id="stress-readout" class="stress-readout" aria-live="polite">
+          Corner stress: 3.0× spike (fatigue crack risk)
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container main-body">
+    <section aria-labelledby="resources-heading">
+      <div class="section-head">
+        <h2 id="resources-heading">STEM resources, books, and tools</h2>
+        <p class="section-note">Vetted picks connected to our animations</p>
+      </div>
+      <div id="offers-ledger" class="offers-layout"></div>
+    </section>
+
+    <section id="archive" aria-labelledby="archive-heading">
+      <div class="section-head">
+        <h2 id="archive-heading">Investigation archive</h2>
+        <p class="section-note">10 primary-source engineering dossiers</p>
+      </div>
+      <ol id="archive-list" class="archive-list"></ol>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Engineering Mystery Lab (@engmysterylab)</span>
+    <span>Educational physics and structural forensics archive</span>
+  </footer>
+
+  <script src="./links.js"></script>
+  <script>
+    (function () {
+      const cfg = window.EML_CONFIG || { offers: [] };
+      const ledger = document.getElementById("offers-ledger");
+      const activeOffers = (cfg.offers || []).filter((item) => item.url && item.url.trim().length > 0);
+
+      if (activeOffers.length === 0) {
+        ledger.innerHTML =
+          '<div class="offer-featured">' +
+            '<div class="offer-text">' +
+              '<div class="offer-meta">New drops</div>' +
+              '<h3>Printable X-ray blueprint posters and vetted STEM reading</h3>' +
+              '<p>Resource links and downloadable structural poster packs are being added alongside upcoming episodes.</p>' +
+            '</div>' +
+            '<a class="offer-link" href="' + (cfg.channelUrl || "https://www.youtube.com/@engmysterylab?sub_confirmation=1") + '" target="_blank" rel="noopener">Subscribe on YouTube</a>' +
+          '</div>';
+      } else {
+        for (const item of activeOffers) {
+          const row = document.createElement("div");
+          row.className = item.featured ? "offer-featured" : "offer-row";
+          row.innerHTML =
+            '<div class="offer-text">' +
+              '<div class="offer-meta">' + item.badge + '</div>' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.description + '</p>' +
+            '</div>' +
+            '<a class="offer-link" href="' + item.url + '" target="_blank" rel="noopener sponsored nofollow">' + item.cta + '</a>';
+          ledger.appendChild(row);
+        }
+      }
+
+      const cases = [
+        { ep: "Ep 01", slug: "golden-gate-whistle", stat: "22–27 mph", title: "Why the Golden Gate Bridge started singing", desc: "12,000 thin sidewalk slats shed alternating vortices until rubber-lined clips muted the hum." },
+        { ep: "Ep 02", slug: "akashi-kaikyo-earthquake", stat: "+1.0 m span", title: "The earthquake that stretched a bridge by 1 meter", desc: "Seabed fault shift separated standing towers mid-build, forcing a custom 1,991 m deck." },
+        { ep: "Ep 03", slug: "kansai-sinking-airport", stat: "13 m sunk", title: "The airport sinking into Osaka Bay", desc: "Marine clay compression requires 900 hydraulic-jack columns to keep Terminal 1 level." },
+        { ep: "Ep 04", slug: "hoover-dam-cooling", stat: "582 mi pipes", title: "Why Hoover Dam holds 582 miles of steel pipes", desc: "Solid concrete curing heat would have taken ~125 years to cool without chilled river water." },
+        { ep: "Ep 05", slug: "london-fryscraper", stat: "90°C beam", title: "How a curved London tower melted a parked car", desc: "A concave south glass facade focused afternoon sun until horizontal louvres scattered the rays." },
+        { ep: "Ep 06", slug: "pisa-under-excavation", stat: "45 cm back", title: "Why engineers dug under Pisa's high side", desc: "Removing 70 tons of soft clay beneath the north foundation safely eased the 5.5° tilt." },
+        { ep: "Ep 07", slug: "citicorp-quartering-wind", stat: "45° wind", title: "The midnight welding fix inside Citicorp Center", desc: "Bolted chevron braces on mid-wall stilts were reinforced overnight ahead of Hurricane Ella." },
+        { ep: "Ep 08", slug: "comet-oval-windows", stat: "3× stress", title: "Why airplane windows aren't square", desc: "1954 Comet fatigue tests proved sharp 90° corners triple hoop stress at cruise altitude." },
+        { ep: "Ep 09", slug: "tacoma-narrows-flutter", stat: "42 mph wind", title: "Why textbooks simplified Tacoma Narrows wrong", desc: "Solid 8-foot girders triggered self-exciting aeroelastic flutter rather than forced resonance." },
+        { ep: "Ep 10", slug: "falkirk-wheel-archimedes", stat: "1.5 kWh/spin", title: "How 8 kettles of power lift 1,200 tons of boats", desc: "Archimedes water displacement balances both gondolas equally inside the rotating wheel." }
+      ];
+
+      const list = document.getElementById("archive-list");
+      for (const c of cases) {
+        const li = document.createElement("li");
+        li.className = "archive-item";
+        li.innerHTML =
+          '<span class="ep-num">' + c.ep + '</span>' +
+          '<div>' +
+            '<h3 class="archive-title"><a href="./cases/' + c.slug + '.html">' + c.title + '</a></h3>' +
+            '<p class="archive-summary">' + c.desc + '</p>' +
+          '</div>' +
+          '<span class="archive-metric">' + c.stat + '</span>' +
+          '<div class="archive-action"><a href="./cases/' + c.slug + '.html">Open dossier</a></div>';
+        list.appendChild(li);
+      }
+
+      let isOval = false;
+      const btnSq = document.getElementById("btn-square");
+      const btnOv = document.getElementById("btn-oval");
+      const altSlider = document.getElementById("alt-slider");
+      const altVal = document.getElementById("alt-val");
+      const readout = document.getElementById("stress-readout");
+      const winRect = document.getElementById("win-rect");
+      const hotspots = document.getElementById("hotspots");
+      const fTop = document.getElementById("flow-top");
+      const fBot = document.getElementById("flow-bot");
+
+      function updateDemo() {
+        const alt = Number(altSlider.value);
+        altVal.textContent = alt.toLocaleString() + " ft";
+        const factor = alt / 35000;
+        if (isOval) {
+          winRect.setAttribute("rx", "42");
+          winRect.setAttribute("ry", "42");
+          hotspots.style.opacity = "0";
+          fTop.setAttribute("stroke", "#10b981");
+          fBot.setAttribute("stroke", "#10b981");
+          const mult = (1.1 + 0.1 * factor).toFixed(1);
+          readout.classList.add("is-safe");
+          readout.textContent = "Edge stress: ~" + mult + "× smooth distribution (safe)";
+        } else {
+          winRect.setAttribute("rx", "4");
+          winRect.setAttribute("ry", "4");
+          hotspots.style.opacity = String(Math.min(1, 0.3 + 0.7 * factor));
+          fTop.setAttribute("stroke", "#c84b31");
+          fBot.setAttribute("stroke", "#c84b31");
+          const mult = (1.6 + 1.4 * factor).toFixed(1);
+          readout.classList.remove("is-safe");
+          readout.textContent = "Corner stress: ~" + mult + "× spike (fatigue crack risk)";
+        }
+      }
+
+      btnSq.addEventListener("click", function () {
+        isOval = false;
+        btnSq.classList.add("is-active");
+        btnOv.classList.remove("is-active");
+        updateDemo();
+      });
+      btnOv.addEventListener("click", function () {
+        isOval = true;
+        btnOv.classList.add("is-active");
+        btnSq.classList.remove("is-active");
+        updateDemo();
+      });
+      altSlider.addEventListener("input", updateDemo);
+      updateDemo();
+    })();
+  </script>
+</body>
+</html>

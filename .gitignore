@@ -1,0 +1,8 @@
+# Do not publish setup notes, local secrets, or OS junk to the public repo
+AFFILIATE-SETUP-GUIDE.md
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+_site/
+.env

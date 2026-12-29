@@ -1,0 +1,72 @@
+// Edit ONLY this file when you receive your live affiliate URLs & shop links.
+// Leave `url: ""` on any offer you haven't activated yet; cards without a live URL stay safely hidden or show "Coming Soon".
+window.EML_CONFIG = {
+  channelHandle: "@engmysterylab",
+  channelUrl: "https://www.youtube.com/@engmysterylab?sub_confirmation=1",
+  contactEmail: "", // Optional: add your public creator inquiry email
+  offers: [
+    {
+      id: "gumroad-posters",
+      badge: "Instant / Digital",
+      title: "Engineering X-Ray Blueprint Pack",
+      description: "High-res printable 4K structural cutaway posters & phone wallpapers from our episodes.",
+      cta: "Get the Digital Pack",
+      url: "", // Paste your Gumroad or Lemon Squeezy URL here
+      featured: true,
+    },
+    {
+      id: "mel-science",
+      badge: "Hands-On STEM",
+      title: "MEL Science Physics & Engineering Kits",
+      description: "Real monthly physics & engineering experiment kits shipped internationally (60+ countries) with VR/AR lessons.",
+      cta: "Explore STEM Kits",
+      url: "", // Paste your MEL Science affiliate URL (Admitad / FlexOffers / Direct)
+      featured: true,
+    },
+    {
+      id: "coursera",
+      badge: "Courses & CAD",
+      title: "Coursera Engineering & Physics Certificates",
+      description: "University-backed courses in structural mechanics, CAD, aerospace, and Python simulation.",
+      cta: "Browse Courses",
+      url: "", // Paste your Impact.com Coursera affiliate link
+      featured: false,
+    },
+    {
+      id: "skillshare",
+      badge: "3D & Animation",
+      title: "Learn 3D Mechanical Animation (Skillshare)",
+      description: "Master Blender hard-surface modeling, motion graphics, and visual storytelling.",
+      cta: "Start Free Trial",
+      url: "", // Paste your Impact.com Skillshare affiliate link
+      featured: false,
+    },
+    {
+      id: "amazon-books",
+      badge: "Reading List",
+      title: "Must-Read Books: Why Structures Fail",
+      description: "To Engineer Is Human (Petroski), Why Buildings Fall Down, and Structures: Or Why Things Don't Fall Down.",
+      cta: "View Book List on Amazon",
+      url: "", // Paste your Amazon Associates / OneLink URL
+      featured: false,
+    },
+    {
+      id: "amazon-stirling",
+      badge: "Desk Physics",
+      title: "Working Stirling Engine & Gear Desk Models",
+      description: "Tangible mechanical desk toys that demonstrate thermodynamics, flywheels, and gear ratios in real life.",
+      cta: "See Desk Models",
+      url: "", // Paste your Amazon Associates link
+      featured: false,
+    },
+    {
+      id: "elevenlabs",
+      badge: "Creator Tool",
+      title: "Voice & Audio Tools We Use (ElevenLabs)",
+      description: "Studio-grade AI voice & sound effects tooling for creators and documentary builders.",
+      cta: "Try ElevenLabs",
+      url: "https://try.elevenlabs.io/q5taa2h8hz4j", // Paste your PartnerStack ElevenLabs affiliate link
+      featured: false,
+    },
+  ],
+};

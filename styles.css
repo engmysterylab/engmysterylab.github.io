@@ -1,0 +1,520 @@
+:root {
+  --blueprint-deep: #0c2340;
+  --blueprint-mid: #14335a;
+  --blueprint-paper: #edf3f9;
+  --vellum-surface: #ffffff;
+  --vellum-muted: #e2ebf4;
+  --ink-slate: #132238;
+  --ink-muted: #4b5e76;
+  --rule-line: #c7d5e4;
+  --signal-rust: #c84b31;
+  --safe-teal: #0f766e;
+  --focus-sky: #0284c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--blueprint-paper);
+  color: var(--ink-slate);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blueprint-deep);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus-sky);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Cyanotype Hero Band */
+.hero-band {
+  background-color: var(--blueprint-deep);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #f4f8fc;
+  padding: 44px 0 52px;
+  border-bottom: 4px solid var(--signal-rust);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.brand-id {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: #9dc0e6;
+  margin: 0 0 10px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  margin-bottom: 16px;
+  max-width: 16ch;
+}
+
+.hero-lead {
+  color: #d2e1f1;
+  font-size: 1.05rem;
+  max-width: 48ch;
+  margin: 0 0 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-solid {
+  display: inline-block;
+  background-color: #f4f8fc;
+  color: var(--blueprint-deep);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  border: 2px solid #f4f8fc;
+}
+
+.btn-solid:hover {
+  background-color: #dbe8f6;
+  border-color: #dbe8f6;
+}
+
+.btn-ghost {
+  display: inline-block;
+  color: #f4f8fc;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 248, 252, 0.35);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.disclosure-line {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #a8c1dc;
+  max-width: 54ch;
+  border-left: 2px solid rgba(244, 248, 252, 0.3);
+  padding-left: 12px;
+}
+
+/* Interactive Stress Rig inside Hero */
+.lab-instrument {
+  background-color: var(--vellum-surface);
+  color: var(--ink-slate);
+  border-radius: 6px;
+  padding: 20px;
+  border: 2px solid #091a30;
+  box-shadow: 0 18px 40px rgba(4, 13, 26, 0.38);
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule-line);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.lab-header h2 {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.lab-tag {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.lab-svg-wrap {
+  background-color: var(--blueprint-deep);
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.seg-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.seg-btn {
+  appearance: none;
+  background-color: var(--blueprint-paper);
+  color: var(--ink-slate);
+  border: 1.5px solid var(--rule-line);
+  border-radius: 4px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-btn.is-active {
+  background-color: var(--blueprint-deep);
+  color: #ffffff;
+  border-color: var(--blueprint-deep);
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.slider-label span {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--blueprint-deep);
+  margin: 0 0 12px;
+  cursor: pointer;
+}
+
+.stress-readout {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background-color: var(--blueprint-paper);
+  border-left: 4px solid var(--signal-rust);
+  color: var(--signal-rust);
+}
+
+.stress-readout.is-safe {
+  border-left-color: var(--safe-teal);
+  color: var(--safe-teal);
+}
+
+/* Main Content Sections */
+.main-body {
+  padding: 48px 0 72px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink-slate);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.section-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+/* Curated Offers Ledger (No uniform SaaS grid) */
+.offers-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  background-color: var(--vellum-surface);
+  border: 1px solid var(--rule-line);
+  border-radius: 4px;
+  margin-bottom: 52px;
+}
+
+.offer-featured {
+  padding: 22px 24px;
+  background-color: #f8fbff;
+  border-bottom: 1px solid var(--rule-line);
+  border-left: 4px solid var(--blueprint-deep);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.offer-row {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.offer-row:last-child {
+  border-bottom: none;
+}
+
+.offer-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--safe-teal);
+  margin-bottom: 2px;
+}
+
+.offer-text h3 {
+  font-size: 1.08rem;
+  margin: 0 0 4px;
+}
+
+.offer-text p {
+  margin: 0;
+  color: var(--ink-muted);
+  max-width: 62ch;
+  font-size: 0.94rem;
+}
+
+.offer-link {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 4px;
+  background-color: var(--blueprint-deep);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.offer-link:hover {
+  background-color: var(--blueprint-mid);
+}
+
+/* Case Study Dossier Table / Ledger */
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--vellum-surface);
+  border: 1px solid var(--rule-line);
+  border-radius: 4px;
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1.5fr) 150px 132px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule-line);
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-item:hover {
+  background-color: #f6f9fd;
+}
+
+.ep-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.archive-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.archive-title a {
+  text-decoration: none;
+  color: var(--ink-slate);
+}
+
+.archive-title a:hover {
+  text-decoration: underline;
+  color: var(--blueprint-deep);
+}
+
+.archive-summary {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.91rem;
+  max-width: 66ch;
+}
+
+.archive-metric {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blueprint-deep);
+}
+
+.archive-action {
+  text-align: right;
+}
+
+.archive-action a {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--blueprint-deep);
+  border-bottom: 1.5px solid var(--rule-line);
+  padding-bottom: 2px;
+}
+
+.archive-action a:hover {
+  border-bottom-color: var(--blueprint-deep);
+}
+
+/* Case Detail Page */
+.case-page {
+  padding: 36px 0 72px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--blueprint-deep);
+  border-bottom: 1.5px solid var(--rule-line);
+}
+
+.dossier {
+  background-color: var(--vellum-surface);
+  border: 1px solid var(--rule-line);
+  border-top: 4px solid var(--blueprint-deep);
+  border-radius: 4px;
+  padding: 32px 34px;
+  max-width: 74ch;
+}
+
+.dossier-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.dossier h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.dossier h2 {
+  font-size: 1.2rem;
+  margin: 28px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-line);
+}
+
+.dossier p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+
+.dossier-sources {
+  background-color: var(--blueprint-paper);
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  color: var(--ink-slate);
+  margin: 20px 0 22px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule-line);
+  padding: 24px 0 40px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .archive-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .archive-action {
+    text-align: left;
+    margin-top: 4px;
+  }
+  .dossier {
+    padding: 22px 18px;
+  }
+}
