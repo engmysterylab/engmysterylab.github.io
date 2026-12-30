@@ -12,8 +12,8 @@ window.EML_CONFIG = {
       title: "Engineering X-Ray Blueprint Pack Vol. 1",
       description: "6 printable 2400×3600 cyanotype posters, 10 vertical 4K wallpapers & 12-page Field Dossiers PDF.",
       cta: "Get Vol. 1 Pack",
-      url: "https://bytecraft355.gumroad.com/l/blueprint-pack-vol1",
-      featured: true,
+      url: "", // Temporarily paused while Gumroad payouts are disabled (was https://bytecraft355.gumroad.com/l/blueprint-pack-vol1)
+      featured: false,
     },
     {
       id: "gumroad-sampler",
@@ -21,8 +21,8 @@ window.EML_CONFIG = {
       title: "Free Blueprint Poster & Wallpaper Sampler",
       description: "Try 1 printable Comet Window blueprint poster (2400×3600) plus 4 text-free 4K phone wallpapers.",
       cta: "Download Free Sampler",
-      url: "https://bytecraft355.gumroad.com/l/free-sampler",
-      featured: true,
+      url: "", // Temporarily paused while Gumroad payouts are disabled (was https://bytecraft355.gumroad.com/l/free-sampler)
+      featured: false,
     },
     {
       id: "mel-science",
@@ -31,7 +31,7 @@ window.EML_CONFIG = {
       description: "Real monthly physics & engineering experiment kits shipped internationally (60+ countries) with VR/AR lessons.",
       cta: "Explore STEM Kits",
       url: "", // Paste your MEL Science affiliate URL (Admitad / FlexOffers / Direct)
-      featured: true,
+      featured: false,
     },
     {
       id: "coursera",
