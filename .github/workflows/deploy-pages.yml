@@ -32,7 +32,7 @@ jobs:
       - name: Assemble clean static bundle
         run: |
           mkdir -p _site
-          cp index.html styles.css links.js .nojekyll favicon.svg og-cover.png robots.txt sitemap.xml _site/
+          cp index.html styles.css links.js .nojekyll favicon.svg camber-avatar.png og-cover.png robots.txt sitemap.xml _site/
           cp -r cases _site/cases
 
       - name: Setup Pages
