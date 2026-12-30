@@ -51,12 +51,12 @@ CASES = [
     (
         "london-fryscraper",
         "Episode 05 — Architectural Optics",
-        "How a Curved London Skyscraper Melted a Parked Car",
+        "How This Curved Tower Melted Camber's Car",
         "In 2013, the 37-story office tower at 20 Fenchurch Street in London (nicknamed the Walkie-Talkie) featured a sweeping concave south-facing glass facade.",
         "Because the curved wall acted like a giant parabolic mirror during low afternoon sun angles, reflected solar rays converged onto a narrow strip of Eastcheap street—spiking temperatures to 70–90°C and warping a parked Jaguar XJ's body panels (£946 repair).",
         "Developers mounted permanent horizontal aluminum sunshade louvres (brise-soleil) across the upper south facade to break up specular reflection and scatter sunlight harmlessly.",
         "The Guardian, The Independent, City A.M.",
-        "https://youtube.com/shorts/N3Q4_FzCZv8",
+        "https://youtube.com/shorts/UNR_6y57d_k",
     ),
     (
         "pisa-under-excavation",
@@ -117,12 +117,12 @@ TPL = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#eae8e0" />
   <meta name="robots" content="index, follow" />
-  <title>{title_esc} — Engineering Mystery Lab</title>
+  <title>{title_esc} — Engineering Mysteries with Camber</title>
   <meta name="description" content="{desc_esc}" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Engineering Mystery Lab" />
+  <meta property="og:site_name" content="Engineering Mysteries with Camber" />
   <meta property="og:title" content="{title_esc}" />
   <meta property="og:description" content="{desc_esc}" />
   <meta property="og:url" content="{canonical}" />
@@ -141,7 +141,7 @@ TPL = """<!DOCTYPE html>
   <main class="container case-page">
     <a class="back-link" href="../index.html">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Back to Engineering Mystery Lab
+      Back to Engineering Mysteries with Camber
     </a>
     <article class="dossier">
       <div class="dossier-meta">{tag}</div>
@@ -169,7 +169,7 @@ TPL = """<!DOCTYPE html>
   </main>
   <footer class="container">
     <div class="site-footer" style="max-width: 74ch;">
-      <span>Engineering Mystery Lab (@engmysterylab)</span>
+      <span>Engineering Mysteries with Camber (@EngWithCamber)</span>
       <a href="../index.html">All case studies</a>
     </div>
   </footer>
@@ -193,8 +193,8 @@ def main() -> None:
                     "headline": title,
                     "description": p1,
                     "url": canonical,
-                    "author": {"@type": "Organization", "name": "Engineering Mystery Lab"},
-                    "publisher": {"@type": "Organization", "name": "Engineering Mystery Lab"},
+                    "author": {"@type": "Organization", "name": "Engineering Mysteries with Camber"},
+                    "publisher": {"@type": "Organization", "name": "Engineering Mysteries with Camber"},
                 },
                 {
                     "@type": "BreadcrumbList",
