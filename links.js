@@ -1,29 +1,11 @@
 // Edit ONLY this file when you receive your live affiliate URLs & shop links.
-// Leave `url: ""` on any offer you haven't activated yet; cards without a live URL stay safely hidden or show "Coming Soon".
-window.EML_CONFIG = {
+// Leave `url: ""` on any offer you haven't activated yet; cards without a live URL stay safely hidden.
+window.CAMBER_CONFIG = window.EML_CONFIG = {
   channelHandle: "@EngWithCamber",
   channelId: "UCK4A-QWYFhi9vtnDtGHoDmA",
   channelUrl: "https://www.youtube.com/@EngWithCamber?sub_confirmation=1",
   contactEmail: "", // Optional: add your public creator inquiry email
   offers: [
-    {
-      id: "gumroad-posters",
-      badge: "Instant Digital / $9",
-      title: "Engineering X-Ray Blueprint Pack Vol. 1",
-      description: "6 printable 2400×3600 cyanotype posters, 10 vertical 4K wallpapers & 12-page Field Dossiers PDF.",
-      cta: "Get Vol. 1 Pack",
-      url: "", // Temporarily paused while Gumroad payouts are disabled (was https://bytecraft355.gumroad.com/l/blueprint-pack-vol1)
-      featured: false,
-    },
-    {
-      id: "gumroad-sampler",
-      badge: "Free / Pay What You Want",
-      title: "Free Blueprint Poster & Wallpaper Sampler",
-      description: "Try 1 printable Comet Window blueprint poster (2400×3600) plus 4 text-free 4K phone wallpapers.",
-      cta: "Download Free Sampler",
-      url: "", // Temporarily paused while Gumroad payouts are disabled (was https://bytecraft355.gumroad.com/l/free-sampler)
-      featured: false,
-    },
     {
       id: "mel-science",
       badge: "Hands-On STEM",

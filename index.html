@@ -79,8 +79,8 @@
         <span>Real Physics. X-Ray Cutaways.</span>
       </div>
       <a class="brand-wordmark" href="#sec-hero" style="display:inline-flex;align-items:center;gap:10px;">
-        <img src="./camber-avatar.png" alt="Camber avatar" width="28" height="28" style="border-radius:999px;border:2px solid #38bdf8;object-fit:cover;" />
-        <span>CAMBER LAB</span>
+        <img src="./camber-avatar.png" alt="Camber avatar" width="30" height="30" style="border-radius:999px;border:2px solid #38bdf8;object-fit:cover;flex-shrink:0;" />
+        <span>ENGINEERING MYSTERIES WITH CAMBER</span>
       </a>
       <div class="topbar-socials">
         <a class="circle-icon-btn is-yt" href="https://www.youtube.com/@EngWithCamber?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Open YouTube Channel">
@@ -377,7 +377,7 @@
   <script src="./links.js"></script>
   <script>
     (function () {
-      const cfg = window.EML_CONFIG || { offers: [] };
+      const cfg = window.CAMBER_CONFIG || window.EML_CONFIG || { offers: [] };
       const ledger = document.getElementById("offers-ledger");
       const activeOffers = (cfg.offers || []).filter((item) => item.url && item.url.trim().length > 0);
 
